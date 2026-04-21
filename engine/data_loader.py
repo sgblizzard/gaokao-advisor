@@ -528,9 +528,11 @@ class DataLoader:
         mu_rank = mu_percentile * latest_pool
 
         # σ: use own history if ≥ MIN_YEARS_OWN_SIGMA years, else use None (shrinkage later)
+        # Sample variance (÷ n−1) to avoid underestimating volatility at small n.
         years_data = len(entries)
         if years_data >= MIN_YEARS_OWN_SIGMA:
-            variance = sum((p - mu_percentile) ** 2 for p in percentiles) / len(percentiles)
+            n_var = max(years_data - 1, 1)   # guard: never divide by 0
+            variance = sum((p - mu_percentile) ** 2 for p in percentiles) / n_var
             sigma_pp = math.sqrt(variance) * 100
             sigma_rank = math.sqrt(variance) * latest_pool
         else:
