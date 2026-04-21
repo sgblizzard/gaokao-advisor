@@ -172,8 +172,11 @@ class UniMeta:
 class DataLoader:
     def __init__(self, db_path: str = DB_PATH):
         self.db_path = db_path
-        self.conn = sqlite3.connect(db_path, check_same_thread=False)
-        self.conn.row_factory = sqlite3.Row
+        # Thread-local storage for SQLite connections.
+        # SQLite connections are NOT safe to share across threads even with
+        # check_same_thread=False — concurrent cursor iterations corrupt state.
+        # Each thread gets its own connection via the conn property.
+        self._local = __import__('threading').local()
 
         self.pool_totals: dict = {}       # (province_id, year, category) → int
         self._latest_pool: dict = {}      # (province_id, category) → pool from most recent year
@@ -190,6 +193,14 @@ class DataLoader:
         self._load_uni_meta()
         self._load_school_stats()
         self._compute_tier_sigmas()
+
+    @property
+    def conn(self):
+        """Per-thread SQLite connection (created on first access per thread)."""
+        if not hasattr(self._local, 'conn'):
+            self._local.conn = sqlite3.connect(self.db_path)
+            self._local.conn.row_factory = sqlite3.Row
+        return self._local.conn
 
     def _assert_major_category_alignment(self):
         from engine.advisor import _MAJOR_DATA

@@ -98,8 +98,18 @@ def _xuanke_eligible(sp_xuanke: str, student_xuanke: list) -> bool:
 class RecommendationEngine:
     def __init__(self, data_loader: DataLoader):
         self.dl = data_loader
-        self._conn = sqlite3.connect(data_loader.db_path, check_same_thread=False)
-        self._conn.row_factory = sqlite3.Row
+        self._db_path = data_loader.db_path
+        # Thread-local connection — same reason as DataLoader.conn.
+        import threading
+        self._local = threading.local()
+
+    @property
+    def _conn(self):
+        """Per-thread SQLite connection (created on first access per thread)."""
+        if not hasattr(self._local, 'conn'):
+            self._local.conn = sqlite3.connect(self._db_path)
+            self._local.conn.row_factory = sqlite3.Row
+        return self._local.conn
 
     def recommend(self, query: Query) -> list:
         """
