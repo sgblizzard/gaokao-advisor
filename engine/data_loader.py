@@ -43,6 +43,10 @@ YEAR_WEIGHTS = {2025: 5, 2024: 4, 2023: 3, 2022: 2, 2021: 1, 2020: 1, 2019: 1}
 SWITCHING_SOURCE_CATEGORY = '理科'
 SWITCHING_SOURCE_YEAR = 2024
 
+# Year-1 switching provinces have ~2× normal year-to-year variance.
+# Defined once here; referenced in _load_school_stats and _compute_tier_sigmas.
+YEAR1_SIGMA_FACTOR = 2.0
+
 # ── 2025 Calibration corrections ────────────────────────────────────────────
 # Derived from backtesting predicted μ/σ against actual 2025 cutoffs.
 # Format: (province_id, category) → (mu_shift_sigmas, sigma_scale)
@@ -400,8 +404,6 @@ class DataLoader:
         # Use 理科2024 data + apply_drift for μ.
         # For σ: use own temporal σ (from 理科 history) * YEAR1_SIGMA_FACTOR,
         # NOT the cross-sectional Wave2 σ (which overstates individual school uncertainty).
-        YEAR1_SIGMA_FACTOR = 2.0   # Year-1 switches have ~2× the normal year-to-year variance
-
         li_entries = {k: v for k, v in grouped.items()
                       if k[1] in SWITCHING_2025 and k[2] == '理科'}
 
@@ -566,8 +568,6 @@ class DataLoader:
         for tier, vals in tier_sigmas.items():
             vals.sort()
             self._tier_sigma[tier] = vals[len(vals) // 2]  # median
-
-        YEAR1_SIGMA_FACTOR = 2.0
 
         # Patch schools with σ=0 using tier peer median
         for key, stats in self.school_stats.items():
