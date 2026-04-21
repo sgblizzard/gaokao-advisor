@@ -181,10 +181,35 @@ class DataLoader:
         self.uni_meta: dict = {}          # school_id → UniMeta
         self._tier_sigma: dict = {}       # tier → median σ_rank (for shrinkage)
 
+        # Fail fast if the index coupling between advisor._MAJOR_DATA and
+        # profile.MAJOR_CATEGORIES ever gets out of sync (e.g. someone adds a
+        # category to one list but not the other).
+        self._assert_major_category_alignment()
+
         self._load_pool_totals()
         self._load_uni_meta()
         self._load_school_stats()
         self._compute_tier_sigmas()
+
+    def _assert_major_category_alignment(self):
+        from engine.advisor import _MAJOR_DATA
+        from engine.profile import MAJOR_CATEGORIES
+        n_cats = len(MAJOR_CATEGORIES)
+        n_data = len(_MAJOR_DATA)
+        if n_cats != n_data:
+            raise AssertionError(
+                f"MAJOR_CATEGORIES ({n_cats} entries) and _MAJOR_DATA ({n_data} entries) "
+                f"must have the same length. Update advisor._MAJOR_DATA when adding categories."
+            )
+        for i, (cat_display, _) in enumerate(MAJOR_CATEGORIES):
+            cat_first = cat_display.split('/')[0].split('（')[0].strip()
+            md_name = _MAJOR_DATA[i].name
+            if cat_first not in md_name:
+                raise AssertionError(
+                    f"MAJOR_CATEGORIES[{i}] first token {cat_first!r} not found in "
+                    f"_MAJOR_DATA[{i}].name={md_name!r}. Indices are misaligned — "
+                    f"update advisor._MAJOR_DATA to match profile.MAJOR_CATEGORIES order."
+                )
 
     # ── Pool totals ──────────────────────────────────────────────────────────
 
