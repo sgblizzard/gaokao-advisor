@@ -251,8 +251,7 @@ def profile_to_query(profile: StudentProfile, dl) -> tuple:
             for kw_list in injected_cats:
                 keywords.extend(kw_list)
             # De-duplicate while preserving order
-            seen: set = set()
-            keywords = [k for k in keywords if not (k in seen or seen.add(k))]  # type: ignore
+            keywords = list(dict.fromkeys(keywords))   # deduplicate, preserve order
             strict_match = False   # advisor keywords are suggestions, not hard filter
 
     prefs = Preferences(
@@ -424,8 +423,7 @@ def collect_cli(dl=None) -> StudentProfile:
         major_keywords.extend(MAJOR_CATEGORIES[i][1])
         selected_major_names.append(MAJOR_CATEGORIES[i][0])
     # De-duplicate while preserving order
-    seen: set = set()
-    major_keywords = [kw for kw in major_keywords if not (kw in seen or seen.add(kw))]  # type: ignore
+    major_keywords = list(dict.fromkeys(major_keywords))   # deduplicate, preserve order
     print(f"  → {'、'.join(selected_major_names) if selected_major_names else '不限专业'}")
 
     # Q7: Weight preset (skipped when family profile is provided — weights come from advisor)
