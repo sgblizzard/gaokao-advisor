@@ -61,32 +61,6 @@ def apply_drift(rank_2024: int, total_2024_li: int, total_2025_phy: int) -> floa
     return max(1.0, expected_rank)
 
 
-def drift_uncertainty_pp(p_hist: float) -> float:
-    """
-    Returns the ±1 standard deviation of the drift (in pp) at p_hist.
-    Derived from cross-sectional std across 7 Wave2 provinces.
-    Used to set σ_S for Year-1 schools (no own-history variance available).
-    """
-    # Empirical std by bracket — piecewise linear interpolation
-    _brackets = [
-        (0.005, 1.55),
-        (0.015, 2.45),
-        (0.030, 4.97),
-        (0.055, 6.27),
-        (0.095, 10.88),
-        (0.160, 13.08),
-        (0.275, 10.37),
-        (0.450, 6.89),
-        (0.775, 10.50),
-    ]
-    if p_hist <= _brackets[0][0]:
-        return _brackets[0][1]
-    if p_hist >= _brackets[-1][0]:
-        return _brackets[-1][1]
-    for i in range(len(_brackets) - 1):
-        x0, y0 = _brackets[i]
-        x1, y1 = _brackets[i + 1]
-        if x0 <= p_hist <= x1:
-            t = (p_hist - x0) / (x1 - x0)
-            return y0 + t * (y1 - y0)
-    return 10.0  # fallback
+# drift_uncertainty_pp() was removed (2025-04).
+# The pipeline now derives Year-1 σ as: temporal_σ_from_理科_history × YEAR1_SIGMA_FACTOR.
+# The cross-sectional wave2 std is no longer used.

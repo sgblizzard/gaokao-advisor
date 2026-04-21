@@ -15,7 +15,7 @@ import os
 from typing import Optional
 from dataclasses import dataclass, field
 
-from engine.drift import SWITCHING_2025, apply_drift, drift_uncertainty_pp
+from engine.drift import SWITCHING_2025, apply_drift
 
 DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'gaokao.db')
 
