@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from engine.data_loader import DataLoader
 from engine.recommend import RecommendationEngine
 from engine.profile import StudentProfile, profile_to_query, YEAR
-from engine.advisor import FamilyProfile, MajorAdvisor
+from engine.advisor import FamilyProfile
 
 PORT  = int(os.environ.get('PORT', 8000))
 STATIC = os.path.join(os.path.dirname(__file__), 'static')
@@ -150,22 +150,22 @@ class Handler(SimpleHTTPRequestHandler):
         except (KeyError, ValueError, TypeError) as e:
             return error_response(self, f'Bad request fields: {e}')
 
-        query    = profile_to_query(profile, _dl)
+        # profile_to_query runs MajorAdvisor.advise() when family is set;
+        # reuse the returned AdvisorOutput instead of calling advise() again.
+        query, adv = profile_to_query(profile, _dl)
         recs     = _engine.recommend(query)
         meta     = _engine.recommend_summary(recs, query)
         coverage = _engine.coverage_probability(recs)
 
-        # Advisor output (independent of query; use raw family if available)
-        advisor_note = ''
-        advisor_top  = []
-        if family is not None:
-            adv = MajorAdvisor().advise(family, has_major_keywords=bool(profile.major_keywords))
-            advisor_note = adv.narrative
-            advisor_top  = [
+        advisor_note = adv.narrative if adv is not None else ''
+        advisor_top  = (
+            [
                 {'major_name': a.major_name, 'recommendation': a.recommendation,
                  'fit_score': a.fit_score, 'reasons': a.reasons[:2]}
                 for a in adv.major_advice[:6]
             ]
+            if adv is not None else []
+        )
 
         json_response(self, {
             'student_rank':         query.student_rank,

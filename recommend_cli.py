@@ -10,8 +10,8 @@ Tests two queries:
   2. 广东 物理类 rank=50000 (mid-range in stable new-gaokao province)
 """
 
-import sys
-sys.path.insert(0, '/Users/Shaun/Downloads/gaokao-advisor')
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import time
 from engine.data_loader import DataLoader

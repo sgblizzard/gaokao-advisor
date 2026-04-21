@@ -183,7 +183,7 @@ profile = StudentProfile(
     min_tier='211', preferred_cities=['广州', '深圳'],
     major_keywords=['计算机', '软件'], w_tier=0.40, w_city=0.25, w_major=0.35,
 )
-q_from_profile = profile_to_query(profile, dl)
+q_from_profile, _adv0 = profile_to_query(profile, dl)
 ok(f"profile score=580 → rank={q_from_profile.student_rank:,}") if 30000 < q_from_profile.student_rank < 60000 else fail(f"rank={q_from_profile.student_rank} out of expected range")
 ok(f"prefs min_tier={q_from_profile.prefs.min_tier}") if q_from_profile.prefs.min_tier == '211' else fail("min_tier not passed")
 ok(f"prefs cities={q_from_profile.prefs.preferred_cities}") if '广州' in q_from_profile.prefs.preferred_cities else fail("cities not passed")
@@ -302,23 +302,25 @@ from engine.profile import StudentProfile, profile_to_query
 # Without family: query should use profile weights verbatim
 p_no_family = StudentProfile(province_id=44, score=580, category='物理类',
                              w_tier=0.50, w_city=0.30, w_major=0.20)
-q_no_family = profile_to_query(p_no_family, dl)
+q_no_family, _adv_nf = profile_to_query(p_no_family, dl)
 ok(f"no family: w_tier={q_no_family.prefs.w_tier:.2f}") \
     if abs(q_no_family.prefs.w_tier - 0.50) < 0.01 else fail("w_tier should be untouched without family")
+ok(f"no family: AdvisorOutput is None") if _adv_nf is None else fail("no family → AdvisorOutput should be None")
 
 # With family '社会地位': w_tier should be boosted to ~0.65
 p_status = StudentProfile(province_id=44, score=580, category='物理类',
                           w_tier=0.30, w_city=0.30, w_major=0.40,
                           family=FamilyProfile(career_priority='社会地位'))
-q_status = profile_to_query(p_status, dl)
+q_status, _adv_st = profile_to_query(p_status, dl)
 ok(f"社会地位: w_tier={q_status.prefs.w_tier:.2f} (≥0.60 expected)") \
     if q_status.prefs.w_tier >= 0.60 else fail(f"社会地位 should boost w_tier, got {q_status.prefs.w_tier:.2f}")
+ok(f"with family: AdvisorOutput not None") if _adv_st is not None else fail("with family → AdvisorOutput should not be None")
 
 # With family + empty keywords → advisor keywords should be injected
 p_no_kw = StudentProfile(province_id=44, score=580, category='物理类',
                          major_keywords=[],
                          family=FamilyProfile(career_priority='收入最大化'))
-q_no_kw = profile_to_query(p_no_kw, dl)
+q_no_kw, _ = profile_to_query(p_no_kw, dl)
 ok(f"empty keywords + family → {len(q_no_kw.prefs.target_major_keywords)} advisor keywords injected") \
     if q_no_kw.prefs.target_major_keywords else fail("advisor keywords not injected when major_keywords empty")
 ok(f"strict_major_match=False when advisor keywords injected") \
@@ -328,14 +330,14 @@ ok(f"strict_major_match=False when advisor keywords injected") \
 p_explicit_kw = StudentProfile(province_id=44, score=580, category='物理类',
                                 major_keywords=['法学', '法律'],
                                 family=FamilyProfile(career_priority='收入最大化'))
-q_explicit = profile_to_query(p_explicit_kw, dl)
+q_explicit, _ = profile_to_query(p_explicit_kw, dl)
 ok(f"explicit keywords preserved: {q_explicit.prefs.target_major_keywords[:3]}") \
     if '法学' in q_explicit.prefs.target_major_keywords else fail("explicit keywords should be preserved")
 
 # Risk tolerance propagates to Query slot targets
 p_conservative = StudentProfile(province_id=44, score=580, category='物理类',
                                  family=FamilyProfile(risk_tolerance='保守'))
-q_conservative = profile_to_query(p_conservative, dl)
+q_conservative, _ = profile_to_query(p_conservative, dl)
 ok(f"保守: chong_target={q_conservative.chong_target:.2f} bao_target={q_conservative.bao_target:.2f}") \
     if q_conservative.bao_target >= 0.35 else fail(f"保守 should have high bao_target, got {q_conservative.bao_target}")
 

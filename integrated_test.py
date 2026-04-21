@@ -295,7 +295,7 @@ for sc in SCENARIOS:
             major_keywords=list(sc['keywords']),
             family=sc.get('family'),
         )
-        q = profile_to_query(sp, _dl)
+        q, _ = profile_to_query(sp, _dl)
         recs = _eng.recommend(q)
         meta = _eng.recommend_summary(recs, q)
     except Exception as e:

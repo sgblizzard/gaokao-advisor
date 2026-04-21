@@ -187,9 +187,16 @@ class StudentProfile:
 
 # ── profile_to_query ──────────────────────────────────────────────────────────
 
-def profile_to_query(profile: StudentProfile, dl) -> object:
+def profile_to_query(profile: StudentProfile, dl) -> tuple:
     """
-    Converts a StudentProfile to a Query object ready for RecommendationEngine.
+    Converts a StudentProfile to a (Query, AdvisorOutput | None) tuple.
+
+    Returns:
+      (query, advisor_output)
+        query          — ready for RecommendationEngine.recommend()
+        advisor_output — AdvisorOutput if profile.family was set, else None.
+                         Callers should reuse this instead of calling
+                         MajorAdvisor().advise() a second time.
 
     When profile.family is set:
       - Utility weights are replaced by advisor-suggested values
@@ -257,7 +264,7 @@ def profile_to_query(profile: StudentProfile, dl) -> object:
         w_city=w_city,
         w_major=w_major,
     )
-    return Query(
+    query = Query(
         province_id=profile.province_id,
         student_rank=rank,
         category=profile.category,
@@ -268,6 +275,7 @@ def profile_to_query(profile: StudentProfile, dl) -> object:
         chong_target=chong_target,
         bao_target=bao_target,
     )
+    return query, advisor_output
 
 
 # ── CLI helpers ───────────────────────────────────────────────────────────────

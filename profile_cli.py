@@ -9,8 +9,8 @@ Collects student profile via questionnaire, then runs the recommendation
 engine and displays a ranked list of school+major suggestions.
 """
 
-import sys
-sys.path.insert(0, '/Users/Shaun/Downloads/gaokao-advisor')
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import time
 from engine.data_loader import DataLoader
@@ -27,7 +27,7 @@ print(f"加载完成 ({time.time()-t0:.1f}s)  {dl.summary()}\n")
 
 # ── Collect profile ───────────────────────────────────────────────────────────
 profile = collect_cli(dl)
-query   = profile_to_query(profile, dl)
+query, _adv = profile_to_query(profile, dl)
 
 print(f"\n已生成查询：省份 {profile.province_name}  {profile.category}  "
       f"{profile.score}分 → 全省约第 {query.student_rank:,} 名")
