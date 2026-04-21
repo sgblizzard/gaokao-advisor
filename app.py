@@ -147,7 +147,7 @@ class Handler(SimpleHTTPRequestHandler):
                 xuanke_codes         = [str(c) for c in req.get('xuanke_codes', [])],
                 family               = family,
             )
-        except (KeyError, ValueError) as e:
+        except (KeyError, ValueError, TypeError) as e:
             return error_response(self, f'Bad request fields: {e}')
 
         query    = profile_to_query(profile, _dl)
