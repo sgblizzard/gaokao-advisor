@@ -6,8 +6,8 @@ Checks data integrity, engine behaviour, and API correctness.
 Run with:  /usr/bin/python3 selftest.py
 """
 
-import sys, math
-sys.path.insert(0, '/Users/Shaun/Downloads/gaokao-advisor')
+import sys, math, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from engine.data_loader import DataLoader
 from engine.recommend import RecommendationEngine, Query
