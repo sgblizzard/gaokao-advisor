@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高考志愿填报助手</title>
+  <style>
+    /* ── Reset ───────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+                   'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      background: #f3f4f6; color: #111827; min-height: 100vh;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    /* ── Layout ──────────────────────────────────────────────────────────── */
+    .wrap  { max-width: 740px; margin: 0 auto; padding: 28px 14px 48px; }
+    .card  { background: #fff; border: 1px solid #e5e7eb;
+             border-radius: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+             padding: 24px; margin-bottom: 16px; }
+    .row   { margin-bottom: 24px; }
+
+    /* ── Header ──────────────────────────────────────────────────────────── */
+    .page-title { font-size: 26px; font-weight: 700; text-align: center;
+                  color: #111827; }
+    .page-sub   { text-align: center; color: #9ca3af; font-size: 13px;
+                  margin-top: 6px; margin-bottom: 28px; }
+
+    /* ── Labels & inputs ─────────────────────────────────────────────────── */
+    .label { display: block; font-size: 13px; font-weight: 600;
+             color: #374151; margin-bottom: 10px; }
+    .label .hint { font-weight: 400; color: #9ca3af; margin-left: 6px; }
+
+    select, input[type=number] {
+      width: 100%; border: 1px solid #d1d5db; border-radius: 8px;
+      padding: 9px 12px; font-size: 14px; color: #111827; background: #fff;
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    select:focus, input[type=number]:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    }
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    .score-row { display: flex; align-items: flex-start; gap: 12px; }
+    .score-row input { width: 130px; flex-shrink: 0; }
+    .rank-hint { font-size: 13px; color: #6b7280; padding-top: 10px;
+                 line-height: 1.4; }
+
+    /* ── Pill grids (checkbox / radio) ───────────────────────────────────── */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pills label { cursor: pointer; }
+    .pills input  { display: none; }
+    .pill {
+      display: block; border: 1.5px solid #e5e7eb; border-radius: 20px;
+      padding: 5px 14px; font-size: 13px; color: #6b7280;
+      background: #f9fafb; transition: all .15s; user-select: none;
+    }
+    .pill:hover { border-color: #93c5fd; background: #eff6ff; color: #2563eb; }
+    .pills input:checked + .pill {
+      background: #eff6ff; border-color: #3b82f6;
+      color: #1d4ed8; font-weight: 600;
+    }
+    /* 本省 special pill */
+    .pill-home { border-color: #f59e0b; color: #92400e; background: #fffbeb; }
+    .pill-home:hover { border-color: #d97706; background: #fef3c7; }
+    .pills input:checked + .pill-home {
+      background: #fef3c7; border-color: #d97706; color: #78350f; font-weight: 600;
+    }
+    /* Single-select (radio) — larger pills */
+    .pills.radio-lg .pill { padding: 7px 18px; font-size: 14px; }
+
+    /* ── Card-style radio grid (weight presets) ──────────────────────────── */
+    .card-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .card-grid label { cursor: pointer; }
+    .card-grid input { display: none; }
+    .card-opt {
+      border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 8px;
+      text-align: center; background: #f9fafb; transition: all .15s;
+    }
+    .card-opt:hover { border-color: #93c5fd; background: #f0f9ff; }
+    .card-grid input:checked + .card-opt {
+      border-color: #3b82f6; background: #eff6ff;
+    }
+    .card-opt .ct { font-size: 14px; font-weight: 600; color: #111827; }
+    .card-opt .cd { font-size: 11px; color: #9ca3af; margin-top: 3px; }
+    .card-grid input:checked + .card-opt .ct { color: #1d4ed8; }
+
+    /* ── Collapsible family section ──────────────────────────────────────── */
+    .toggle-btn {
+      width: 100%; background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; color: #2563eb;
+      padding: 14px 0 10px; border-top: 1.5px dashed #e5e7eb;
+      margin-top: 8px; text-align: left;
+    }
+    .toggle-btn .arrow {
+      display: inline-block; transition: transform .2s; font-size: 11px;
+    }
+    .toggle-btn.open .arrow { transform: rotate(90deg); }
+    .fam-body { display: none; padding-top: 4px; }
+    .fam-body.open { display: block; }
+    .fam-body .row { margin-bottom: 20px; }
+
+    /* ── Submit button ───────────────────────────────────────────────────── */
+    .btn-submit {
+      width: 100%; background: #2563eb; color: #fff;
+      font-size: 16px; font-weight: 700; padding: 15px;
+      border: none; border-radius: 12px; cursor: pointer;
+      transition: background .15s; letter-spacing: .02em;
+    }
+    .btn-submit:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ── Results: summary bar ────────────────────────────────────────────── */
+    .sum-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .sum-rank  { font-size: 26px; font-weight: 700; color: #111827; }
+    .sum-label { font-size: 12px; color: #9ca3af; }
+    .sum-tags  { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sum-cvg   { margin-left: auto; font-size: 13px; color: #6b7280;
+                 white-space: nowrap; }
+    .sum-cvg b { color: #111827; }
+    .alert-warn {
+      margin-top: 14px; background: #fffbeb; border: 1px solid #fde68a;
+      color: #92400e; border-radius: 8px; padding: 10px 14px; font-size: 12px;
+    }
+    .alert-info { margin-top: 8px; font-size: 12px; color: #9ca3af; }
+    .tag {
+      display: inline-block; padding: 3px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 700;
+    }
+    .tag-c { background: #fee2e2; color: #b91c1c; }
+    .tag-w { background: #dcfce7; color: #15803d; }
+    .tag-b { background: #dbeafe; color: #1d4ed8; }
+
+    /* ── Advisor card ────────────────────────────────────────────────────── */
+    .adv-card {
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 12px; padding: 18px; margin-bottom: 16px;
+    }
+    .adv-card h3 {
+      font-size: 14px; font-weight: 700; color: #15803d; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .adv-narrative {
+      font-size: 13px; color: #1e293b; line-height: 1.8;
+      white-space: pre-wrap; max-height: 220px; overflow-y: auto;
+    }
+    .adv-majors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .adv-major {
+      background: #fff; border: 1px solid #86efac;
+      border-radius: 8px; padding: 7px 13px; font-size: 12px;
+    }
+    .adv-major .mn { font-weight: 600; color: #15803d; }
+    .adv-major .mr { color: #6b7280; font-size: 11px; margin-top: 2px; }
+    .adv-major.rec-推荐 { border-color: #4ade80; }
+    .adv-major.rec-可考虑 { border-color: #86efac; }
+    .adv-major.rec-谨慎 { border-color: #fde68a; background: #fffbeb; }
+
+    /* ── Recommendation table ────────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead tr { border-bottom: 2px solid #f3f4f6; }
+    th {
+      padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 600;
+      color: #9ca3af; text-transform: uppercase; letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    th.r, td.r { text-align: right; }
+    th.c, td.c { text-align: center; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f9fafb; }
+    tr.r-c { background: #fff5f5; }
+    tr.r-w { background: #f0fdf4; }
+    tr.r-b { background: #eff6ff; }
+    tr.r-mm { opacity: .72; }
+    tr:hover td { filter: brightness(.96); }
+    .td-school { font-weight: 500; color: #111827; }
+    .td-city   { color: #6b7280; font-size: 12px; }
+    .td-sp     { color: #4b5563; font-size: 12px; }
+    .td-tier   { color: #9ca3af; font-size: 11px; }
+    .td-p      { font-family: 'SF Mono', Consolas, monospace; color: #374151; }
+    .td-util   { font-family: 'SF Mono', Consolas, monospace; color: #9ca3af; font-size: 12px; }
+    .td-seq    { color: #9ca3af; font-size: 12px; }
+
+    .foot-note { font-size: 11px; color: #9ca3af; text-align: center;
+                 margin-top: 18px; }
+
+    /* ── Debug panel ─────────────────────────────────────────────────────── */
+    .debug {
+      display: none; margin-top: 10px; background: #111827;
+      color: #34d399; border-radius: 10px; padding: 14px;
+      font-family: Consolas, monospace; font-size: 11px; overflow-x: auto;
+    }
+
+    /* ── Hidden ──────────────────────────────────────────────────────────── */
+    .hidden { display: none !important; }
+
+    /* ── Mobile result cards (hidden on desktop) ────────────────────────── */
+    .mob-rec-list { display: none; }
+    .mob-card {
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+      background: #fff; border-left: 4px solid #e5e7eb;
+    }
+    .mob-card.r-c { border-left-color: #fca5a5; }
+    .mob-card.r-w { border-left-color: #86efac; }
+    .mob-card.r-b { border-left-color: #93c5fd; }
+    .mob-card.r-mm { opacity: .72; }
+    .mob-card-top {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 3px;
+    }
+    .mob-card-seq  { color: #9ca3af; font-size: 12px; min-width: 22px; }
+    .mob-card-school { font-weight: 600; color: #111827; flex: 1; font-size: 14px; }
+    .mob-card-city   { color: #9ca3af; font-size: 12px; }
+    .mob-card-major  { color: #4b5563; font-size: 13px; padding: 3px 0 5px 30px; }
+    .mob-card-footer {
+      display: flex; align-items: center; gap: 10px; padding-left: 30px;
+    }
+    .mob-card-tier   { color: #9ca3af; font-size: 11px; }
+    .mob-card-p      { font-weight: 600; color: #374151; font-size: 13px; }
+
+    /* ── Mobile ──────────────────────────────────────────────────────────── */
+    @media (max-width: 580px) {
+      .card-grid { grid-template-columns: repeat(2,1fr); }
+      .sum-cvg { margin-left: 0; }
+      .hide-mob { display: none; }
+      .page-title { font-size: 22px; }
+      /* Results: switch table → cards */
+      .table-wrap { display: none; }
+      .mob-rec-list { display: block; }
+      /* Advisor narrative: no inner scroll on mobile */
+      .adv-narrative { max-height: none; overflow-y: visible; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Header -->
+  <p class="page-title">高考志愿填报助手</p>
+  <p class="page-sub">输入高考分数，智能生成冲·稳·保志愿组合</p>
+
+  <!-- ── Form card ──────────────────────────────────────────────────── -->
+  <div class="card">
+
+    <!-- Q1 Province -->
+    <div class="row">
+      <label class="label">1. 省份 / 直辖市</label>
+      <select id="province">
+        <option value="">-- 请选择 --</option>
+      </select>
+    </div>
+
+    <!-- Q2 Category (dynamic) -->
+    <div id="cat-row" class="row hidden">
+      <label class="label">2. 考试类别</label>
+      <div id="cat-opts"></div>
+    </div>
+
+    <!-- Province mode note -->
+    <div id="mode-note-row" class="row hidden">
+      <div id="mode-note" style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:8px;padding:10px 14px;font-size:13px;color:#92400e;line-height:1.5"></div>
+    </div>
+
+    <!-- Q2b Elective subjects (副科选科, 3+1+2 and 3+3 only) -->
+    <div id="xuanke-row" class="row hidden">
+      <label class="label">2b. 选考科目</label>
+      <div id="xuanke-opts"></div>
+      <div style="font-size:12px;color:#6b7280;margin-top:4px" id="xuanke-hint"></div>
+    </div>
+
+    <!-- Q3 Score -->
+    <div id="score-row" class="row hidden">
+      <label class="label">3. 高考总分</label>
+      <div class="score-row">
+        <input id="score" type="number" min="100" max="900" placeholder="例：580">
+        <div id="rank-hint" class="rank-hint"></div>
+      </div>
+    </div>
+
+    <!-- Q4 Min tier -->
+    <div class="row">
+      <label class="label">4. 可接受的最低学校层次</label>
+      <select id="tier">
+        <option value="985">985 及以上</option>
+        <option value="211">211 及以上</option>
+        <option value="双一流">双一流</option>
+        <option value="本科" selected>本科（不限层次）</option>
+        <option value="专科">不限（含专科）</option>
+      </select>
+    </div>
+
+    <!-- Q5 Cities -->
+    <div class="row">
+      <label class="label">5. 意向城市 <span class="hint">（可多选，不选则不限）</span></label>
+      <div id="cities" class="pills"></div>
+    </div>
+
+    <!-- Q6 Majors -->
+    <div class="row">
+      <label class="label">6. 意向专业方向 <span class="hint">（可多选，不选则不限）</span></label>
+      <div id="majors" class="pills"></div>
+    </div>
+
+    <!-- Q7 Weight preset -->
+    <div class="row">
+      <label class="label">7. 填报侧重</label>
+      <div id="weights" class="card-grid"></div>
+    </div>
+
+    <!-- ── Optional family background ─────────────────────────────── -->
+    <button class="toggle-btn" id="fam-toggle" onclick="toggleFam()">
+      <span class="arrow">▶</span>
+      精准推荐（可选）— 填写背景信息，系统将为你推荐更匹配的专业方向
+    </button>
+
+    <div class="fam-body" id="fam-body">
+
+      <!-- Q8 Economic tier -->
+      <div class="row">
+        <label class="label">8. 家庭经济状况</label>
+        <div class="pills radio-lg">
+          <label><input type="radio" name="eco" value="贫困"><span class="pill">农村/贫困</span></label>
+          <label><input type="radio" name="eco" value="工薪" checked><span class="pill">普通工薪</span></label>
+          <label><input type="radio" name="eco" value="中产"><span class="pill">中产</span></label>
+          <label><input type="radio" name="eco" value="富裕"><span class="pill">富裕</span></label>
+        </div>
+      </div>
+
+      <!-- Q9 Parental background -->
+      <div class="row">
+        <label class="label">9. 父母职业背景 <span class="hint">（可多选）</span></label>
+        <div class="pills">
+          <label><input type="checkbox" name="bg" value="government"><span class="pill">政府/公务员</span></label>
+          <label><input type="checkbox" name="bg" value="medical"><span class="pill">医疗/医生护士</span></label>
+          <label><input type="checkbox" name="bg" value="legal"><span class="pill">法律/律师法官</span></label>
+          <label><input type="checkbox" name="bg" value="finance"><span class="pill">金融/银行财务</span></label>
+          <label><input type="checkbox" name="bg" value="technical"><span class="pill">工程/IT/研发</span></label>
+          <label><input type="checkbox" name="bg" value="business"><span class="pill">企业主/创业</span></label>
+          <label><input type="checkbox" name="bg" value="education"><span class="pill">教师/教育</span></label>
+          <label><input type="checkbox" name="bg" value="military"><span class="pill">军人/警察</span></label>
+        </div>
+      </div>
+
+      <!-- Q10 Career priority -->
+      <div class="row">
+        <label class="label">10. 最重要的职业目标</label>
+        <div class="pills radio-lg">
+          <label><input type="radio" name="career" value="就业稳定"><span class="pill">就业稳定</span></label>
+          <label><input type="radio" name="career" value="收入最大化"><span class="pill">收入最大化</span></label>
+          <label><input type="radio" name="career" value="个人发展"><span class="pill">个人发展/晋升</span></label>
+          <label><input type="radio" name="career" value="个人兴趣"><span class="pill">兴趣优先</span></label>
+          <label><input type="radio" name="career" value="社会地位"><span class="pill">社会地位</span></label>
+          <label><input type="radio" name="career" value="未确定" checked><span class="pill">还没想好</span></label>
+        </div>
+      </div>
+
+      <!-- Q11 Risk tolerance -->
+      <div class="row">
+        <label class="label">11. 志愿填报风险偏好</label>
+        <div class="pills radio-lg">
+          <label><input type="radio" name="risk" value="保守"><span class="pill">保守（多填安全线以下）</span></label>
+          <label><input type="radio" name="risk" value="稳健" checked><span class="pill">稳健（冲稳保均衡）</span></label>
+          <label><input type="radio" name="risk" value="激进"><span class="pill">激进（多冲高）</span></label>
+        </div>
+      </div>
+
+      <!-- Q12 Overseas plan -->
+      <div class="row">
+        <label class="label">12. 出国计划</label>
+        <div class="pills radio-lg">
+          <label><input type="radio" name="overseas" value="无计划" checked><span class="pill">无计划，全国内</span></label>
+          <label><input type="radio" name="overseas" value="研究生出国"><span class="pill">本科国内，硕/博出国</span></label>
+          <label><input type="radio" name="overseas" value="本科出国"><span class="pill">本科就出国，高考作保底</span></label>
+        </div>
+      </div>
+
+      <!-- Q13 Postgrad willing -->
+      <div class="row">
+        <label class="label">13. 读研/读博意向</label>
+        <div class="pills radio-lg">
+          <label><input type="radio" name="postgrad" value="否"><span class="pill">本科毕业直接工作</span></label>
+          <label><input type="radio" name="postgrad" value="视情况" checked><span class="pill">视情况而定</span></label>
+          <label><input type="radio" name="postgrad" value="考研"><span class="pill">计划考研（硕士）</span></label>
+          <label><input type="radio" name="postgrad" value="考博"><span class="pill">计划读博（直博/硕博）</span></label>
+        </div>
+      </div>
+
+      <!-- Q14 First gen -->
+      <div class="row" style="margin-bottom:8px">
+        <label class="label" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:400">
+          <input type="checkbox" id="first_gen" style="width:16px;height:16px;cursor:pointer">
+          <span style="color:#374151">我是家里第一个考大学的（第一代大学生）</span>
+        </label>
+      </div>
+
+    </div><!-- /fam-body -->
+
+    <!-- Submit -->
+    <button class="btn-submit" id="submit-btn" onclick="submitForm()">生成志愿推荐</button>
+
+  </div><!-- /card -->
+
+  <!-- Debug -->
+  <div class="debug" id="debug"></div>
+
+  <!-- ── Results ──────────────────────────────────────────────────── -->
+  <div id="results" class="hidden">
+
+    <!-- Summary -->
+    <div class="card">
+      <div class="sum-bar">
+        <div>
+          <div class="sum-label">全省排名约</div>
+          <div><span id="s-rank" class="sum-rank"></span> <span class="sum-label">名</span></div>
+        </div>
+        <div class="sum-tags">
+          <span id="s-c" class="tag tag-c"></span>
+          <span id="s-w" class="tag tag-w"></span>
+          <span id="s-b" class="tag tag-b"></span>
+        </div>
+        <div class="sum-cvg">覆盖概率 <b id="s-cvg"></b></div>
+      </div>
+      <div id="s-warn"     class="alert-warn hidden"></div>
+      <div id="s-sparse"   class="alert-warn hidden"></div>
+      <div id="s-info"     class="alert-info hidden"></div>
+      <div id="s-top-note" class="alert-info hidden"></div>
+    </div>
+
+    <!-- Advisor box (shown only when family profile provided) -->
+    <div id="adv-card" class="adv-card hidden">
+      <h3>🎯 专业方向建议</h3>
+      <div id="adv-narrative" class="adv-narrative"></div>
+      <div id="adv-majors" class="adv-majors"></div>
+    </div>
+
+    <!-- Mobile cards (shown on ≤580px, hidden on desktop via CSS) -->
+    <div id="mob-recs" class="mob-rec-list"></div>
+
+    <!-- Table (hidden on mobile via CSS) -->
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="r">#</th>
+              <th>学校</th>
+              <th>城市</th>
+              <th>专业</th>
+              <th class="hide-mob">层次</th>
+              <th class="r">录取概率</th>
+              <th class="c">档位</th>
+              <th class="r hide-mob">效用</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="foot-note">
+      数据来源：各省 2020–2025 年实际录取数据。仅供参考，请结合院校官网最新简章综合判断。
+    </p>
+
+  </div><!-- /results -->
+
+</div><!-- /wrap -->
+
+<script>
+// ── Static data (mirrors engine/profile.py) ───────────────────────────────
+const PROVINCES = [
+  {id:11,name:'北京',  cats:['综合'],           mode:'3+3'},
+  {id:12,name:'天津',  cats:['综合'],           mode:'3+3'},
+  {id:13,name:'河北',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:14,name:'山西',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:15,name:'内蒙古',cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:21,name:'辽宁',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:22,name:'吉林',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:23,name:'黑龙江',cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:31,name:'上海',  cats:['综合'],           mode:'3+3'},
+  {id:32,name:'江苏',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:33,name:'浙江',  cats:['综合'],           mode:'3+3'},
+  {id:34,name:'安徽',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:35,name:'福建',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:36,name:'江西',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:37,name:'山东',  cats:['综合'],           mode:'3+3'},
+  {id:41,name:'河南',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:42,name:'湖北',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:43,name:'湖南',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:44,name:'广东',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:45,name:'广西',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:46,name:'海南',  cats:['综合'],           mode:'3+3'},
+  {id:50,name:'重庆',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:51,name:'四川',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:52,name:'贵州',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:53,name:'云南',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:54,name:'西藏',  cats:['理科','文科'],     mode:'文理科'},
+  {id:61,name:'陕西',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:62,name:'甘肃',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:63,name:'青海',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:64,name:'宁夏',  cats:['物理类','历史类'], mode:'3+1+2'},
+  {id:65,name:'新疆',  cats:['理科','文科'],     mode:'文理科'},
+];
+
+// Province application mode notes
+const PROVINCE_NOTES = {
+  15: '📋 内蒙古2025年起实施新高考（3+1+2），同步改为"院校专业组"平行志愿，共45个志愿位。原动态志愿（抢滩登陆）制度已终止。',
+  46: '📋 海南实行3+3选科模式，考生自由选择3门选考科目，录取以"综合"类别填报，不区分物理类/历史类。',
+  54: '📋 西藏2025年仍为传统文理科模式（尚未实施新高考改革），分理科/文科两类填报。⚠️ 西藏招生数据覆盖有限，推荐结果可能极少，请以各高校官网招生简章为主要参考。',
+  11: '📋 北京实行"院校专业组"平行志愿。若勾选"不服从专业调剂"，未达到组内专业线则直接退档，存在无学可上风险，建议谨慎处理调剂选项。',
+  12: '📋 天津实行"院校专业组"平行志愿，以专业组为单位填报，组内不设调剂。',
+  31: '📋 上海实行"院校专业组"平行志愿，以专业组为单位填报，组内专业按分数从高到低录取。',
+  33: '📋 浙江实行"专业+学校"平行志愿，共80个志愿位，以专业为单位填报，无调剂风险。',
+  37: '📋 山东实行"专业+学校"平行志愿，共96个志愿位（全国最多），以专业为单位填报，建议充分利用名额。',
+  65: '📋 新疆保留传统文理科高考体系（尚未改革）。⚠️ 新疆及西部部分省份的院校录取数据覆盖有限，系统推荐结果可能偏少，请以各院校官网最新招生简章为主要参考。',
+};
+
+// Elective subject codes and names
+const XUANKE_ALL = [
+  {code:'70000', name:'物理'},
+  {code:'70001', name:'化学'},
+  {code:'70002', name:'生物'},
+  {code:'70003', name:'政治'},
+  {code:'70004', name:'历史'},
+  {code:'70005', name:'地理'},
+  {code:'70006', name:'技术'},
+];
+
+const CITIES = [
+  '北京','上海','广州','深圳','成都','杭州','武汉','西安',
+  '南京','天津','重庆','苏州','长沙','郑州','青岛','济南',
+  '合肥','厦门','福州','南昌','哈尔滨','沈阳','长春','昆明',
+  '贵阳','南宁','石家庄','太原','兰州','乌鲁木齐','海口',
+  '呼和浩特','西宁','银川','拉萨',
+];
+
+// Province → cities within that province (for 本省 preference)
+const PROVINCE_CITY_MAP = {
+  11:['北京'],          12:['天津'],          13:['石家庄'],
+  14:['太原'],          15:['呼和浩特'],      21:['沈阳'],
+  22:['长春'],          23:['哈尔滨'],        31:['上海'],
+  32:['南京','苏州'],   33:['杭州'],          34:['合肥'],
+  35:['福州','厦门'],   36:['南昌'],          37:['济南','青岛'],
+  41:['郑州'],          42:['武汉'],          43:['长沙'],
+  44:['广州','深圳'],   45:['南宁'],          46:['海口'],
+  50:['重庆'],          51:['成都'],          52:['贵阳'],
+  53:['昆明'],          54:['拉萨'],          61:['西安'],
+  62:['兰州'],          63:['西宁'],          64:['银川'],
+  65:['乌鲁木齐'],
+};
+
+const MAJORS = [
+  {label:'计算机 / AI / 数据',  kw:['计算机','软件','人工智能','数据','网络安全','物联网']},
+  {label:'电子 / 通信 / 芯片',  kw:['电子','通信','集成电路','微电子','半导体']},
+  {label:'机械 / 自动化',       kw:['机械','自动化','机器人','智能制造','车辆工程']},
+  {label:'土木 / 建筑 / 规划',  kw:['土木','建筑学','城乡规划','工程管理']},
+  {label:'经济 / 金融 / 会计',  kw:['经济','金融','财务','会计','审计','保险']},
+  {label:'工商 / 管理 / 市场',  kw:['工商','管理','市场营销','人力资源','电子商务']},
+  {label:'法学',                kw:['法学','法律','知识产权','国际法']},
+  {label:'医学 / 护理 / 药学',  kw:['临床','口腔','护理','药学','医学','中医','公共卫生']},
+  {label:'师范 / 教育',         kw:['师范','教育','学前教育','体育']},
+  {label:'文史哲 / 中文',       kw:['中文','汉语','文学','历史学','哲学']},
+  {label:'外语',                kw:['英语','翻译','日语','法语','德语','韩语']},
+  {label:'理学（数理化生）',    kw:['数学','统计','物理学','化学','生物科学']},
+  {label:'新闻 / 传媒',         kw:['新闻','传媒','传播学','广告','出版']},
+  {label:'艺术 / 设计',         kw:['艺术','设计','美术','动画']},
+  {label:'农林 / 环境',         kw:['农学','林学','园艺','环境','生态']},
+];
+
+const WEIGHTS = [
+  {label:'学校优先', desc:'名气/层次为主', wt:0.70, wc:0.20, wm:0.10},
+  {label:'专业优先', desc:'意向专业为主',  wt:0.30, wc:0.20, wm:0.50},
+  {label:'城市优先', desc:'意向城市为主',  wt:0.30, wc:0.55, wm:0.15},
+  {label:'均衡',     desc:'三方均衡',      wt:0.45, wc:0.30, wm:0.25},
+];
+
+// ── API base — always same-origin (app.py serves static + API from one port)
+const API = '';
+
+// ── Build form ────────────────────────────────────────────────────────────
+(function buildForm() {
+  // Province
+  const pSel = document.getElementById('province');
+  PROVINCES.forEach(p => {
+    const o = document.createElement('option');
+    o.value = p.id; o.textContent = p.name;
+    pSel.appendChild(o);
+  });
+
+  // Cities — 本省 first (hidden until province selected), then specific cities
+  const cd = document.getElementById('cities');
+  cd.innerHTML = `<label id="city-home-wrap" class="hidden">
+    <input type="checkbox" id="city-home" value="__home__">
+    <span class="pill pill-home" id="city-home-pill">本省</span>
+  </label>`;
+  CITIES.forEach(c => {
+    cd.innerHTML += `<label><input type="checkbox" name="city" value="${c}"><span class="pill">${c}</span></label>`;
+  });
+
+  // Majors
+  const md = document.getElementById('majors');
+  MAJORS.forEach((m, i) => {
+    md.innerHTML += `<label><input type="checkbox" name="major" value="${i}"><span class="pill">${m.label}</span></label>`;
+  });
+
+  // Weight presets
+  const wd = document.getElementById('weights');
+  WEIGHTS.forEach((w, i) => {
+    const chk = i === 3 ? 'checked' : '';
+    wd.innerHTML += `
+      <label>
+        <input type="radio" name="wpreset" value="${i}" ${chk}>
+        <div class="card-opt">
+          <div class="ct">${w.label}</div>
+          <div class="cd">${w.desc}</div>
+        </div>
+      </label>`;
+  });
+})();
+
+// ── Province → Category ───────────────────────────────────────────────────
+document.getElementById('province').addEventListener('change', function() {
+  const pid  = parseInt(this.value);
+  const prov = PROVINCES.find(p => p.id === pid);
+  const catRow   = document.getElementById('cat-row');
+  const catOpts  = document.getElementById('cat-opts');
+  const scoreRow = document.getElementById('score-row');
+
+  if (!prov) {
+    catRow.classList.add('hidden');
+    scoreRow.classList.add('hidden');
+    return;
+  }
+
+  catOpts.innerHTML = '';
+  if (prov.cats.length === 1) {
+    catOpts.innerHTML =
+      `<span style="display:inline-block;background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:8px;padding:7px 18px;font-size:14px;font-weight:600">${prov.cats[0]}</span>
+       <input type="hidden" id="cat-hidden" value="${prov.cats[0]}">`;
+  } else {
+    const opts = prov.cats.map((c, i) =>
+      `<label><input type="radio" name="cat" value="${c}" ${i===0?'checked':''}><span class="pill" style="font-size:14px;padding:7px 18px">${c}</span></label>`
+    ).join('');
+    catOpts.innerHTML = `<div class="pills">${opts}</div>`;
+  }
+
+  catRow.classList.remove('hidden');
+  scoreRow.classList.remove('hidden');
+  document.getElementById('rank-hint').textContent = '';
+
+  // Province mode note
+  const modeNoteRow = document.getElementById('mode-note-row');
+  const modeNoteEl  = document.getElementById('mode-note');
+  if (PROVINCE_NOTES[pid]) {
+    modeNoteEl.textContent = PROVINCE_NOTES[pid];
+    modeNoteRow.classList.remove('hidden');
+  } else {
+    modeNoteRow.classList.add('hidden');
+  }
+
+  // Trigger xuanke refresh based on current category selection
+  renderXuanke(prov, getCat());
+
+  // Show 本省 pill and label it with province name
+  const homeWrap = document.getElementById('city-home-wrap');
+  const homePill = document.getElementById('city-home-pill');
+  if (prov) {
+    const provCities = PROVINCE_CITY_MAP[prov.id] || [];
+    const cityLabel  = provCities.length ? provCities.join('/') : prov.name;
+    homePill.textContent = `本省（${cityLabel}）`;
+    homeWrap.classList.remove('hidden');
+  } else {
+    homeWrap.classList.add('hidden');
+    document.getElementById('city-home').checked = false;
+  }
+});
+
+// ── Xuanke (elective subject) renderer ───────────────────────────────────
+function renderXuanke(prov, cat) {
+  const row  = document.getElementById('xuanke-row');
+  const opts = document.getElementById('xuanke-opts');
+  const hint = document.getElementById('xuanke-hint');
+  if (!prov || prov.mode === '文理科') { row.classList.add('hidden'); return; }
+
+  let subjects, required, pickN;
+  if (prov.mode === '3+3') {
+    subjects = XUANKE_ALL;
+    required = [];
+    pickN    = 3;
+    hint.textContent = '请选择您参加高考的3门选考科目';
+  } else {
+    // 3+1+2: required subject fixed by category
+    const reqCode = cat === '物理类' ? '70000' : (cat === '历史类' ? '70004' : null);
+    if (!reqCode) { row.classList.add('hidden'); return; }
+    required = [reqCode];
+    subjects = XUANKE_ALL.filter(s => s.code !== reqCode);
+    pickN    = 2;
+    const reqName = XUANKE_ALL.find(s => s.code === reqCode)?.name || '';
+    hint.textContent = `${reqName}已锁定，请再选2门选考科目`;
+  }
+
+  opts.innerHTML = subjects.map(s => {
+    const isReq = required.includes(s.code);
+    return `<label style="opacity:${isReq?'0.5':'1'}">
+      <input type="checkbox" name="xuanke" value="${s.code}" ${isReq?'checked disabled':''}>
+      <span class="pill" style="font-size:13px;padding:5px 14px">${s.name}</span>
+    </label>`;
+  }).join('');
+
+  // Enforce max selection
+  opts.querySelectorAll('input[name=xuanke]:not([disabled])').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checked = opts.querySelectorAll('input[name=xuanke]:not([disabled]):checked');
+      if (checked.length > pickN) cb.checked = false;
+    });
+  });
+
+  row.classList.remove('hidden');
+}
+
+// Re-render xuanke when category changes (for 3+1+2 provinces)
+document.addEventListener('change', function(e) {
+  if (e.target && e.target.name === 'cat') {
+    const pid  = parseInt(document.getElementById('province').value);
+    const prov = PROVINCES.find(p => p.id === pid);
+    renderXuanke(prov, e.target.value);
+  }
+});
+
+// ── Live rank preview ─────────────────────────────────────────────────────
+let rankTimer = null;
+document.getElementById('score').addEventListener('input', function() {
+  clearTimeout(rankTimer);
+  rankTimer = setTimeout(fetchRank, 600);
+});
+
+function getCat() {
+  const h = document.getElementById('cat-hidden');
+  if (h) return h.value;
+  const r = document.querySelector('input[name=cat]:checked');
+  return r ? r.value : '';
+}
+
+async function fetchRank() {
+  const pid = document.getElementById('province').value;
+  const cat = getCat();
+  const sc  = document.getElementById('score').value;
+  if (!pid || !cat || !sc) return;
+  try {
+    const r = await fetch(`${API}/api/rank?province_id=${pid}&category=${encodeURIComponent(cat)}&score=${sc}`);
+    if (!r.ok) { document.getElementById('rank-hint').textContent = ''; return; }
+    const d = await r.json();
+    const pct = d.pool ? (d.rank / d.pool * 100).toFixed(1) : '';
+    document.getElementById('rank-hint').textContent =
+      `全省约第 ${d.rank.toLocaleString()} 名` + (pct ? `（前 ${pct}%）` : '');
+  } catch { document.getElementById('rank-hint').textContent = ''; }
+}
+
+// ── Family section toggle ─────────────────────────────────────────────────
+function toggleFam() {
+  const btn  = document.getElementById('fam-toggle');
+  const body = document.getElementById('fam-body');
+  const open = body.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+
+// ── Submit ────────────────────────────────────────────────────────────────
+async function submitForm() {
+  const pid   = parseInt(document.getElementById('province').value);
+  const cat   = getCat();
+  const score = parseInt(document.getElementById('score').value);
+  const tier  = document.getElementById('tier').value;
+
+  if (!pid)   { alert('请选择省份'); return; }
+  if (!cat)   { alert('请选择考试类别'); return; }
+  if (!score) { alert('请输入高考分数'); return; }
+
+  // Build cities; "本省" sends a flag rather than expanding to city names
+  const rawCities = [...document.querySelectorAll('input[name=city]:checked')].map(e => e.value);
+  const homeChecked = !!(document.getElementById('city-home')?.checked);
+  const cities = rawCities.filter(c => c !== '__home__');
+  const majorKw = [];
+  document.querySelectorAll('input[name=major]:checked').forEach(e => {
+    MAJORS[+e.value].kw.forEach(k => { if (!majorKw.includes(k)) majorKw.push(k); });
+  });
+
+  const wIdx = parseInt(document.querySelector('input[name=wpreset]:checked').value);
+  const wp   = WEIGHTS[wIdx];
+
+  // Collect xuanke codes (required + selected electives)
+  const prov = PROVINCES.find(p => p.id === pid);
+  const xuankeCodes = [...document.querySelectorAll('input[name=xuanke]:checked')].map(e => e.value);
+  // For 3+1+2: prepend the required subject if not already included
+  if (prov && prov.mode === '3+1+2') {
+    const reqCode = cat === '物理类' ? '70000' : (cat === '历史类' ? '70004' : null);
+    if (reqCode && !xuankeCodes.includes(reqCode)) xuankeCodes.unshift(reqCode);
+  }
+
+  // Build payload
+  const payload = {
+    province_id: pid, category: cat, score, min_tier: tier,
+    preferred_cities: cities, major_keywords: majorKw,
+    prefer_home_province: homeChecked,
+    xuanke_codes: xuankeCodes,
+    w_tier: wp.wt, w_city: wp.wc, w_major: wp.wm,
+  };
+
+  // Family profile (only if section has been opened + economic tier selected)
+  const ecoEl = document.querySelector('input[name=eco]:checked');
+  if (ecoEl && document.getElementById('fam-body').classList.contains('open')) {
+    const eco = ecoEl.value;
+    const supMap = {贫困:5, 工薪:6, 中产:8, 富裕:15};
+    payload.family_profile = {
+      economic_tier:        eco,
+      parental_background:  [...document.querySelectorAll('input[name=bg]:checked')].map(e => e.value),
+      career_priority:      document.querySelector('input[name=career]:checked')?.value  || '未确定',
+      risk_tolerance:       document.querySelector('input[name=risk]:checked')?.value    || '稳健',
+      overseas_plan:        document.querySelector('input[name=overseas]:checked')?.value || '无计划',
+      postgrad_willing:     document.querySelector('input[name=postgrad]:checked')?.value || '视情况',
+      first_gen_college:    document.getElementById('first_gen').checked,
+      family_support_years: supMap[eco] || 6,
+    };
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.textContent = '计算中…';
+
+  try {
+    const resp = await fetch(`${API}/api/recommend`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload),
+    });
+    const raw = await resp.text();
+    showDebug(resp.status, raw);
+    if (!resp.ok) throw new Error(raw);
+    renderResults(JSON.parse(raw));
+  } catch(e) {
+    alert('请求失败：' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '生成志愿推荐';
+  }
+}
+
+// ── Debug panel (only active when URL contains ?debug) ───────────────────
+function showDebug(status, raw) {
+  if (!location.search.includes('debug')) return;
+  const el = document.getElementById('debug');
+  const preview = raw.length > 500 ? raw.slice(0,500)+'…' : raw;
+  el.innerHTML = `<b>HTTP ${status}</b> · ${new Date().toLocaleTimeString()}<br><pre style="margin-top:8px;white-space:pre-wrap;font-size:11px">${preview}</pre>`;
+  el.style.display = 'block';
+}
+
+// ── Render results ────────────────────────────────────────────────────────
+function renderResults(d) {
+  // Summary bar
+  document.getElementById('s-rank').textContent = d.student_rank.toLocaleString();
+  document.getElementById('s-c').textContent    = `冲 ${d.chong}`;
+  document.getElementById('s-w').textContent    = `稳 ${d.wen}`;
+  document.getElementById('s-b').textContent    = `保 ${d.bao}`;
+  document.getElementById('s-cvg').textContent  = (d.coverage*100).toFixed(1)+'%';
+
+  const warnEl = document.getElementById('s-warn');
+  if (d.switch_note) {
+    warnEl.textContent = '⚠ ' + d.switch_note;
+    warnEl.classList.remove('hidden');
+  } else {
+    warnEl.classList.add('hidden');
+  }
+
+  // Sparse data warning (< 20 results — thin province data coverage)
+  const sparseEl = document.getElementById('s-sparse');
+  const nRecs = (d.recommendations || []).length;
+  if (nRecs > 0 && nRecs < 20) {
+    sparseEl.textContent = `⚠ 本次仅匹配到 ${nRecs} 条推荐（该省份历史录取数据覆盖有限）。结果仅供参考，请同时查阅各院校官网最新招生简章。`;
+    sparseEl.classList.remove('hidden');
+  } else {
+    sparseEl.classList.add('hidden');
+  }
+
+  const infoEl = document.getElementById('s-info');
+  if (d.major_mismatch_count > 0) {
+    infoEl.textContent = `注：${d.major_mismatch_count} 条专业不完全匹配（已用兜底志愿补充，标注 *）`;
+    infoEl.classList.remove('hidden');
+  } else {
+    infoEl.classList.add('hidden');
+  }
+
+  // Top-student note: no reach schools (all safety)
+  const topEl = document.getElementById('s-top-note');
+  if (d.chong === 0 && nRecs >= 10) {
+    topEl.textContent = '🏆 您的成绩位居前列，所有推荐院校均在安全录取范围内。如希望冲刺清北等顶尖院校，可将"可接受最低层次"调整为985后重新查询，或直接咨询目标院校招生办了解本年度竞争情况。';
+    topEl.classList.remove('hidden');
+  } else {
+    topEl.classList.add('hidden');
+  }
+
+  // Advisor card
+  const advCard = document.getElementById('adv-card');
+  if (d.advisor_note) {
+    document.getElementById('adv-narrative').textContent = d.advisor_note;
+
+    const majorsDiv = document.getElementById('adv-majors');
+    majorsDiv.innerHTML = '';
+    (d.advisor_top_majors || []).slice(0, 6).forEach(m => {
+      const el = document.createElement('div');
+      el.className = `adv-major rec-${m.recommendation}`;
+      el.innerHTML = `<div class="mn">${m.major_name.split('/')[0].trim()}</div>
+                      <div class="mr">${m.recommendation} · 匹配度 ${(m.fit_score*100).toFixed(0)}%</div>`;
+      majorsDiv.appendChild(el);
+    });
+
+    advCard.classList.remove('hidden');
+  } else {
+    advCard.classList.add('hidden');
+  }
+
+  // Table + mobile cards
+  const tagCls = {冲:'tag-c', 稳:'tag-w', 保:'tag-b'};
+  const rowCls = {冲:'r-c',   稳:'r-w',   保:'r-b'};
+  const tbody    = document.getElementById('tbody');
+  const mobRecs  = document.getElementById('mob-recs');
+  tbody.innerHTML = '';
+  mobRecs.innerHTML = '';
+  d.recommendations.forEach(r => {
+    const mm   = !r.major_match ? ' *' : '';
+    const mmCl = !r.major_match ? ' r-mm' : '';
+    const rc   = rowCls[r.tag] || '';
+    const tc   = tagCls[r.tag] || '';
+    // Desktop table row
+    tbody.innerHTML += `
+      <tr class="${rc}${mmCl}">
+        <td class="r td-seq">${r.rank}</td>
+        <td class="td-school">${r.school_name}</td>
+        <td class="td-city">${r.city}</td>
+        <td class="td-sp">${r.sp_name}${mm}</td>
+        <td class="td-tier hide-mob">${r.tier}</td>
+        <td class="r td-p">${(r.p*100).toFixed(1)}%</td>
+        <td class="c"><span class="tag ${tc}">${r.tag}</span></td>
+        <td class="r td-util hide-mob">${r.utility.toFixed(3)}</td>
+      </tr>`;
+    // Mobile card
+    mobRecs.innerHTML += `
+      <div class="mob-card ${rc}${mmCl}">
+        <div class="mob-card-top">
+          <span class="mob-card-seq">${r.rank}</span>
+          <span class="mob-card-school">${r.school_name}</span>
+          <span class="mob-card-city">${r.city}</span>
+          <span class="tag ${tc}">${r.tag}</span>
+        </div>
+        <div class="mob-card-major">${r.sp_name}${mm}</div>
+        <div class="mob-card-footer">
+          <span class="mob-card-tier">${r.tier}</span>
+          <span class="mob-card-p">录取概率 ${(r.p*100).toFixed(1)}%</span>
+        </div>
+      </div>`;
+  });
+
+  const res = document.getElementById('results');
+  res.classList.remove('hidden');
+  res.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+</body>
+</html>
