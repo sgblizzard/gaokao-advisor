@@ -346,11 +346,12 @@ class RecommendationEngine:
         strict_major_match=True, prefer matching majors; non-matching
         majors only fill remaining slots if matching ones are exhausted.
 
-        Per-school cap: MAX_MAJORS_PER_SCHOOL (2 when keywords set, 3 otherwise)
-        to ensure school diversity.
+        Per-school cap: MAX_MAJORS_PER_SCHOOL=2 (uniform) to ensure ≥15 distinct
+        schools in 30 slots while allowing 2 matching majors per school for
+        keyword queries (e.g. 法学 + 法律 from same university).
         """
         has_kw = bool(query.prefs.target_major_keywords)
-        MAX_MAJORS_PER_SCHOOL = 2 if has_kw else 3
+        MAX_MAJORS_PER_SCHOOL = 2
         n = min(query.max_slots, len(sorted_candidates))
 
         # Separate into buckets; within each bucket, matching majors first

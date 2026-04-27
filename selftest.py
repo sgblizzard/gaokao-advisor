@@ -144,7 +144,7 @@ for tq in TEST_QUERIES:
     from collections import Counter
     school_counts = Counter(r.school_id for r in recs)
     max_per_school = max(school_counts.values())
-    ok(f"  max per school={max_per_school} (cap=3)") if max_per_school <= 3 else fail(f"  school cap violated: {max_per_school}")
+    ok(f"  max per school={max_per_school} (cap=2)") if max_per_school <= 2 else fail(f"  school cap violated: {max_per_school}")
 
 # ── 5. Major keyword filtering ────────────────────────────────────────────────
 print("\n=== 5. Major keyword filtering ===")
