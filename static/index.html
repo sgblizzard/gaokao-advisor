@@ -533,20 +533,28 @@ const CITIES = [
   '合肥','厦门','福州','南昌','哈尔滨','沈阳','长春','昆明',
   '贵阳','南宁','石家庄','太原','兰州','乌鲁木齐','海口',
   '呼和浩特','西宁','银川','拉萨',
+  // 重要高校城市（非省会）
+  '大连','无锡','宁波','扬州','徐州',
 ];
 
-// Province → cities within that province (for 本省 preference)
+// Province → representative cities (for 本省 pill label only — backend matches on province_id,
+// so ALL schools in the province are boosted regardless of city)
 const PROVINCE_CITY_MAP = {
-  11:['北京'],          12:['天津'],          13:['石家庄'],
-  14:['太原'],          15:['呼和浩特'],      21:['沈阳'],
-  22:['长春'],          23:['哈尔滨'],        31:['上海'],
-  32:['南京','苏州'],   33:['杭州'],          34:['合肥'],
-  35:['福州','厦门'],   36:['南昌'],          37:['济南','青岛'],
-  41:['郑州'],          42:['武汉'],          43:['长沙'],
-  44:['广州','深圳'],   45:['南宁'],          46:['海口'],
-  50:['重庆'],          51:['成都'],          52:['贵阳'],
-  53:['昆明'],          54:['拉萨'],          61:['西安'],
-  62:['兰州'],          63:['西宁'],          64:['银川'],
+  11:['北京'],                          12:['天津'],
+  13:['石家庄'],                        14:['太原'],
+  15:['呼和浩特'],                      21:['沈阳','大连'],      // 大连理工/大连海事
+  22:['长春'],                          23:['哈尔滨'],
+  31:['上海'],                          32:['南京','苏州','无锡','扬州','徐州'],  // 江南大学/扬大/矿大
+  33:['杭州','宁波'],                   34:['合肥'],
+  35:['福州','厦门'],                   36:['南昌'],
+  37:['济南','青岛'],                   41:['郑州'],
+  42:['武汉'],                          43:['长沙'],
+  44:['广州','深圳'],                   45:['南宁'],
+  46:['海口'],                          50:['重庆'],
+  51:['成都'],                          52:['贵阳'],
+  53:['昆明'],                          54:['拉萨'],
+  61:['西安'],                          62:['兰州'],
+  63:['西宁'],                          64:['银川'],
   65:['乌鲁木齐'],
 };
 
@@ -666,9 +674,8 @@ document.getElementById('province').addEventListener('change', function() {
   const homeWrap = document.getElementById('city-home-wrap');
   const homePill = document.getElementById('city-home-pill');
   if (prov) {
-    const provCities = PROVINCE_CITY_MAP[prov.id] || [];
-    const cityLabel  = provCities.length ? provCities.join('/') : prov.name;
-    homePill.textContent = `本省（${cityLabel}）`;
+    // Label: fixed text, not city list — backend boosts ALL schools in province via province_id
+    homePill.textContent = `${prov.name}（全省院校优先）`;
     homeWrap.classList.remove('hidden');
   } else {
     homeWrap.classList.add('hidden');
