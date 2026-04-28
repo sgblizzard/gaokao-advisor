@@ -328,6 +328,28 @@ class DataLoader:
         """, [province_id, year, category, score]).fetchone()
         return row[0] if row else bounds[1]
 
+    def get_score_max(self, province_id: int, year: int, category: str) -> Optional[int]:
+        """Returns the highest observed score in the segment table (MAX(score_high)).
+
+        Uses score_high (not score_low) because the top-band row for provinces with
+        a '698及以上' bucket has score_high=698 but score_low=750 (artificial sentinel).
+        MAX(score_high) correctly returns 698 as the highest score anyone actually sat.
+        """
+        category = _SEGMENT_CAT.get(category, category)
+        cur = self.conn.cursor()
+        row = cur.execute("""
+            SELECT MAX(score_high)
+            FROM score_segments
+            WHERE province_id=? AND year=? AND category=?
+        """, [province_id, year, category]).fetchone()
+        if row and row[0] is not None:
+            return row[0]
+        # Fall back to latest available year (mirrors score_to_rank fallback)
+        fallback_yr = self._latest_segment_year.get((province_id, category))
+        if fallback_yr and fallback_yr != year:
+            return self.get_score_max(province_id, fallback_yr, category)
+        return None
+
     def rank_to_score(self, province_id: int, year: int, category: str, rank: int) -> Optional[int]:
         """
         Reverse lookup: given a rank, return the score threshold.

@@ -107,13 +107,14 @@ class Handler(SimpleHTTPRequestHandler):
         if not (1 <= score <= 750):
             return error_response(self, f'Score must be between 1 and 750, got {score}')
 
-        rank = _dl.score_to_rank(pid, year, category, score)
-        pool = _dl.get_pool_total(pid, year, category)
+        rank      = _dl.score_to_rank(pid, year, category, score)
+        pool      = _dl.get_pool_total(pid, year, category)
+        max_score = _dl.get_score_max(pid, year, category)
         if rank is None and pool:
             rank = pool
         if rank is None:
             return error_response(self, 'No data for this province/category/year', 404)
-        json_response(self, {'rank': rank, 'pool': pool})
+        json_response(self, {'rank': rank, 'pool': pool, 'max_score': max_score})
 
     # ── /api/recommend ────────────────────────────────────────────────────────
     def _handle_recommend(self):

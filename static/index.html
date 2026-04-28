@@ -762,8 +762,13 @@ async function fetchRank() {
     if (!r.ok) { document.getElementById('rank-hint').textContent = ''; return; }
     const d = await r.json();
     const pct = d.pool ? (d.rank / d.pool * 100).toFixed(1) : '';
-    document.getElementById('rank-hint').textContent =
-      `全省约第 ${d.rank.toLocaleString()} 名` + (pct ? `（前 ${pct}%）` : '');
+    if (d.max_score && scNum > d.max_score) {
+      hint.style.color = '#f59e0b';
+      hint.textContent = `⚠ 该省份本年度最高成绩约 ${d.max_score} 分，您输入的分数超出实际范围，仅供参考`;
+    } else {
+      hint.style.color = '';
+      hint.textContent = `全省约第 ${d.rank.toLocaleString()} 名` + (pct ? `（前 ${pct}%）` : '');
+    }
   } catch { document.getElementById('rank-hint').textContent = ''; }
 }
 
