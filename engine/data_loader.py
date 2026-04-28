@@ -281,18 +281,7 @@ class DataLoader:
         if row:
             return row[0]
 
-        # Case 2: score falls inside a band row (score_high < score_low)
-        row = cur.execute("""
-            SELECT cumulative FROM score_segments
-            WHERE province_id=? AND year=? AND category=?
-              AND score_low >= ? AND score_high <= ?
-              AND score_high < score_low
-            ORDER BY score_high DESC LIMIT 1
-        """, [province_id, year, category, score, score]).fetchone()
-        if row:
-            return row[0]
-
-        # Case 3: out-of-range — determine direction
+        # Case 3: bounds (needed by Case 2 top-band check and out-of-range logic)
         bounds = cur.execute("""
             SELECT MIN(cumulative) as top_rank,
                    MAX(cumulative) as pool,
@@ -309,10 +298,25 @@ class DataLoader:
                 return self.score_to_rank(province_id, fallback_yr, category, score)
             return None
 
-        if score > bounds[3]:          # above table max → best rank in top band
-            return bounds[0]
+        if score > bounds[3]:          # above table max → rank 1 (better than all observed)
+            return 1
         if score < bounds[2]:          # below table min → pool total (worst rank)
             return bounds[1]
+
+        # Case 2: score falls inside a band row (score_high < score_low)
+        row = cur.execute("""
+            SELECT cumulative, score_low FROM score_segments
+            WHERE province_id=? AND year=? AND category=?
+              AND score_low >= ? AND score_high <= ?
+              AND score_high < score_low
+            ORDER BY score_high DESC LIMIT 1
+        """, [province_id, year, category, score, score]).fetchone()
+        if row:
+            # If score is at the TOP of the highest band (e.g. 750 in a 698–750 band),
+            # the student outperforms everyone else observed → approximate as rank 1.
+            if row[0] == bounds[0] and score >= row[1]:
+                return 1
+            return row[0]
 
         # Score is within range but no exact row (zero-count score) →
         # interpolate by finding next higher score's cumulative

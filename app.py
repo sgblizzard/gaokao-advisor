@@ -96,10 +96,16 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             pid      = int(params['province_id'][0])
             category = params['category'][0]
-            score    = int(params['score'][0])
+            score_str = params['score'][0]
+            if '.' in score_str:
+                return error_response(self, f'Score must be a whole number, got {score_str}')
+            score = int(score_str)
             year     = int(params.get('year', [str(YEAR)])[0])
         except (KeyError, ValueError, IndexError) as e:
             return error_response(self, f'Bad params: {e}')
+
+        if not (1 <= score <= 750):
+            return error_response(self, f'Score must be between 1 and 750, got {score}')
 
         rank = _dl.score_to_rank(pid, year, category, score)
         pool = _dl.get_pool_total(pid, year, category)
@@ -132,10 +138,17 @@ class Handler(SimpleHTTPRequestHandler):
                     overseas_plan        = fp_data.get('overseas_plan', '无计划'),
                 )
 
+            raw_score_val = req['score']
+            if isinstance(raw_score_val, float) and not raw_score_val.is_integer():
+                return error_response(self, f'Score must be a whole number')
+            raw_score = int(raw_score_val)
+            if not (1 <= raw_score <= 750):
+                return error_response(self, f'Score must be between 1 and 750, got {raw_score}')
+
             profile = StudentProfile(
                 province_id          = int(req['province_id']),
                 category             = req['category'],
-                score                = int(req['score']),
+                score                = raw_score,
                 min_tier             = req.get('min_tier', '本科'),
                 preferred_cities     = req.get('preferred_cities', []),
                 major_keywords       = req.get('major_keywords', []),

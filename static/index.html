@@ -274,7 +274,7 @@
     <div id="score-row" class="row hidden">
       <label class="label">3. 高考总分</label>
       <div class="score-row">
-        <input id="score" type="number" min="100" max="900" placeholder="例：580">
+        <input id="score" type="number" min="1" max="750" step="1" placeholder="例：580">
         <div id="rank-hint" class="rank-hint"></div>
       </div>
     </div>
@@ -533,28 +533,21 @@ const CITIES = [
   '合肥','厦门','福州','南昌','哈尔滨','沈阳','长春','昆明',
   '贵阳','南宁','石家庄','太原','兰州','乌鲁木齐','海口',
   '呼和浩特','西宁','银川','拉萨',
-  // 重要高校城市（非省会）
-  '大连','无锡','宁波','扬州','徐州',
 ];
 
 // Province → representative cities (for 本省 pill label only — backend matches on province_id,
 // so ALL schools in the province are boosted regardless of city)
 const PROVINCE_CITY_MAP = {
-  11:['北京'],                          12:['天津'],
-  13:['石家庄'],                        14:['太原'],
-  15:['呼和浩特'],                      21:['沈阳','大连'],      // 大连理工/大连海事
-  22:['长春'],                          23:['哈尔滨'],
-  31:['上海'],                          32:['南京','苏州','无锡','扬州','徐州'],  // 江南大学/扬大/矿大
-  33:['杭州','宁波'],                   34:['合肥'],
-  35:['福州','厦门'],                   36:['南昌'],
-  37:['济南','青岛'],                   41:['郑州'],
-  42:['武汉'],                          43:['长沙'],
-  44:['广州','深圳'],                   45:['南宁'],
-  46:['海口'],                          50:['重庆'],
-  51:['成都'],                          52:['贵阳'],
-  53:['昆明'],                          54:['拉萨'],
-  61:['西安'],                          62:['兰州'],
-  63:['西宁'],                          64:['银川'],
+  11:['北京'],          12:['天津'],          13:['石家庄'],
+  14:['太原'],          15:['呼和浩特'],      21:['沈阳'],
+  22:['长春'],          23:['哈尔滨'],        31:['上海'],
+  32:['南京','苏州'],   33:['杭州'],          34:['合肥'],
+  35:['福州','厦门'],   36:['南昌'],          37:['济南','青岛'],
+  41:['郑州'],          42:['武汉'],          43:['长沙'],
+  44:['广州','深圳'],   45:['南宁'],          46:['海口'],
+  50:['重庆'],          51:['成都'],          52:['贵阳'],
+  53:['昆明'],          54:['拉萨'],          61:['西安'],
+  62:['兰州'],          63:['西宁'],          64:['银川'],
   65:['乌鲁木齐'],
 };
 
@@ -754,6 +747,16 @@ async function fetchRank() {
   const cat = getCat();
   const sc  = document.getElementById('score').value;
   if (!pid || !cat || !sc) return;
+  const scNum = Number(sc);
+  const hint  = document.getElementById('rank-hint');
+  if (!Number.isInteger(scNum) || scNum < 1 || scNum > 750) {
+    hint.textContent = scNum > 750 ? '高考满分750，请检查输入'
+                     : !Number.isInteger(scNum) ? '请输入整数分数'
+                     : '请输入有效分数（1–750）';
+    hint.style.color = '#ef4444';
+    return;
+  }
+  hint.style.color = '';
   try {
     const r = await fetch(`${API}/api/rank?province_id=${pid}&category=${encodeURIComponent(cat)}&score=${sc}`);
     if (!r.ok) { document.getElementById('rank-hint').textContent = ''; return; }
@@ -774,14 +777,18 @@ function toggleFam() {
 
 // ── Submit ────────────────────────────────────────────────────────────────
 async function submitForm() {
-  const pid   = parseInt(document.getElementById('province').value);
-  const cat   = getCat();
-  const score = parseInt(document.getElementById('score').value);
-  const tier  = document.getElementById('tier').value;
+  const pid      = parseInt(document.getElementById('province').value);
+  const cat      = getCat();
+  const scoreRaw = document.getElementById('score').value;
+  const scoreNum = Number(scoreRaw);
+  const score    = scoreNum;
+  const tier     = document.getElementById('tier').value;
 
   if (!pid)   { alert('请选择省份'); return; }
   if (!cat)   { alert('请选择考试类别'); return; }
-  if (!score) { alert('请输入高考分数'); return; }
+  if (!scoreRaw || !Number.isInteger(scoreNum) || scoreNum < 1 || scoreNum > 750) {
+    alert('请输入有效的高考总分（1–750 的整数）'); return;
+  }
 
   // Build cities; "本省" sends a flag rather than expanding to city names
   const rawCities = [...document.querySelectorAll('input[name=city]:checked')].map(e => e.value);
