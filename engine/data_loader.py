@@ -272,21 +272,39 @@ class DataLoader:
         category = _SEGMENT_CAT.get(category, category)
         cur = self.conn.cursor()
 
-        # Case 1: exact single-point row
+        # Case 1: exact single-point row.
+        #
+        # Some official tables include zero-count placeholder rows above the
+        # first positive score bucket.  Those rows are useful for display, but
+        # they are not valid ranks.  Do not return rank=0 for a hypothetical
+        # student score in that placeholder range; fall through to the bounds
+        # logic, which treats scores above the highest positive bucket as rank 1.
         row = cur.execute("""
             SELECT cumulative FROM score_segments
             WHERE province_id=? AND year=? AND category=?
               AND score_high=? AND score_low=?
         """, [province_id, year, category, score, score]).fetchone()
-        if row:
-            return row[0]
+        if row and row[0] > 0:
+            # A few public 2025 tables contain local downward glitches in the
+            # cumulative column.  Treat cumulative ranks as authoritative, but
+            # enforce the monotonic invariant: a lower/equal score cannot have
+            # a better rank than any higher score.
+            prev = cur.execute("""
+                SELECT MAX(cumulative) FROM score_segments
+                WHERE province_id=? AND year=? AND category=?
+                  AND score_high > ?
+            """, [province_id, year, category, score]).fetchone()
+            return max(row[0], prev[0] or 0)
 
         # Case 3: bounds (needed by Case 2 top-band check and out-of-range logic)
         bounds = cur.execute("""
-            SELECT MIN(cumulative) as top_rank,
+            SELECT MIN(CASE WHEN cumulative > 0 THEN cumulative END) as top_rank,
                    MAX(cumulative) as pool,
-                   MIN(score_high)  as min_score,
-                   MAX(score_low)   as max_score
+                   MIN(score_high) as min_score,
+                   MAX(CASE
+                         WHEN cumulative > 0 AND score_high < score_low THEN score_low
+                         WHEN cumulative > 0 THEN score_high
+                       END) as max_score
             FROM score_segments
             WHERE province_id=? AND year=? AND category=?
         """, [province_id, year, category]).fetchone()
@@ -321,10 +339,10 @@ class DataLoader:
         # Score is within range but no exact row (zero-count score) →
         # interpolate by finding next higher score's cumulative
         row = cur.execute("""
-            SELECT cumulative FROM score_segments
+            SELECT MAX(cumulative) FROM score_segments
             WHERE province_id=? AND year=? AND category=?
               AND score_high >= ?
-            ORDER BY score_high ASC LIMIT 1
+              AND cumulative > 0
         """, [province_id, year, category, score]).fetchone()
         return row[0] if row else bounds[1]
 
@@ -341,6 +359,7 @@ class DataLoader:
             SELECT MAX(score_high)
             FROM score_segments
             WHERE province_id=? AND year=? AND category=?
+              AND cumulative > 0
         """, [province_id, year, category]).fetchone()
         if row and row[0] is not None:
             return row[0]

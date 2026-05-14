@@ -1,0 +1,3922 @@
+{
+  "generated_at": "2026-05-14T22:22:53",
+  "database": "/Users/Shaun/Downloads/gaokao-advisor/data/gaokao.db",
+  "checks": {
+    "sqlite": {
+      "integrity_check": "ok",
+      "quick_check": "ok"
+    },
+    "orphans_and_nulls": {
+      "admission_scores_orphan_schools": 0,
+      "major_scores_orphan_schools": 0,
+      "enrollment_plans_orphan_schools": 0,
+      "score_segments_null_core": 0,
+      "admission_scores_null_core": 0,
+      "major_scores_null_core": 0,
+      "enrollment_plans_null_core": 0,
+      "admission_scores_missing_min_rank_2021_plus": 24204,
+      "admission_scores_missing_min_score_with_rank_2021_plus": 730
+    },
+    "coverage_2025": {
+      "score_segments": [
+        {
+          "province_id": 11,
+          "province": "北京",
+          "ui_category": "综合",
+          "db_category": "3+3综合",
+          "rows": 347,
+          "pool": 65434,
+          "min_score_high": 100,
+          "max_score_high": 698
+        },
+        {
+          "province_id": 12,
+          "province": "天津",
+          "ui_category": "综合",
+          "db_category": "3+3综合",
+          "rows": 381,
+          "pool": 71938,
+          "min_score_high": 300,
+          "max_score_high": 680
+        },
+        {
+          "province_id": 13,
+          "province": "河北",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 554,
+          "pool": 363040,
+          "min_score_high": 140,
+          "max_score_high": 693
+        },
+        {
+          "province_id": 13,
+          "province": "河北",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 554,
+          "pool": 243714,
+          "min_score_high": 140,
+          "max_score_high": 693
+        },
+        {
+          "province_id": 14,
+          "province": "山西",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 286,
+          "pool": 120285,
+          "min_score_high": 419,
+          "max_score_high": 704
+        },
+        {
+          "province_id": 14,
+          "province": "山西",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 229,
+          "pool": 35877,
+          "min_score_high": 443,
+          "max_score_high": 671
+        },
+        {
+          "province_id": 15,
+          "province": "内蒙古",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 505,
+          "pool": 83716,
+          "min_score_high": 200,
+          "max_score_high": 704
+        },
+        {
+          "province_id": 15,
+          "province": "内蒙古",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 476,
+          "pool": 32644,
+          "min_score_high": 200,
+          "max_score_high": 675
+        },
+        {
+          "province_id": 21,
+          "province": "辽宁",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 556,
+          "pool": 143368,
+          "min_score_high": 150,
+          "max_score_high": 750
+        },
+        {
+          "province_id": 21,
+          "province": "辽宁",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 520,
+          "pool": 56324,
+          "min_score_high": 150,
+          "max_score_high": 669
+        },
+        {
+          "province_id": 22,
+          "province": "吉林",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 704,
+          "pool": 79098,
+          "min_score_high": 1,
+          "max_score_high": 704
+        },
+        {
+          "province_id": 22,
+          "province": "吉林",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 673,
+          "pool": 29639,
+          "min_score_high": 1,
+          "max_score_high": 673
+        },
+        {
+          "province_id": 23,
+          "province": "黑龙江",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 565,
+          "pool": 117407,
+          "min_score_high": 130,
+          "max_score_high": 694
+        },
+        {
+          "province_id": 23,
+          "province": "黑龙江",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 528,
+          "pool": 54707,
+          "min_score_high": 130,
+          "max_score_high": 659
+        },
+        {
+          "province_id": 31,
+          "province": "上海",
+          "ui_category": "综合",
+          "db_category": "3+3综合",
+          "rows": 222,
+          "pool": 49276,
+          "min_score_high": 402,
+          "max_score_high": 623
+        },
+        {
+          "province_id": 32,
+          "province": "江苏",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 221,
+          "pool": 205975,
+          "min_score_high": 463,
+          "max_score_high": 683
+        },
+        {
+          "province_id": 32,
+          "province": "江苏",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 177,
+          "pool": 56398,
+          "min_score_high": 482,
+          "max_score_high": 658
+        },
+        {
+          "province_id": 33,
+          "province": "浙江",
+          "ui_category": "综合",
+          "db_category": "3+3综合",
+          "rows": 426,
+          "pool": 290790,
+          "min_score_high": 268,
+          "max_score_high": 693
+        },
+        {
+          "province_id": 34,
+          "province": "安徽",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 492,
+          "pool": 320779,
+          "min_score_high": 200,
+          "max_score_high": 691
+        },
+        {
+          "province_id": 34,
+          "province": "安徽",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 469,
+          "pool": 141400,
+          "min_score_high": 200,
+          "max_score_high": 668
+        },
+        {
+          "province_id": 35,
+          "province": "福建",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 475,
+          "pool": 192096,
+          "min_score_high": 215,
+          "max_score_high": 689
+        },
+        {
+          "province_id": 35,
+          "province": "福建",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 458,
+          "pool": 60252,
+          "min_score_high": 215,
+          "max_score_high": 672
+        },
+        {
+          "province_id": 36,
+          "province": "江西",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 446,
+          "pool": 261140,
+          "min_score_high": 231,
+          "max_score_high": 676
+        },
+        {
+          "province_id": 36,
+          "province": "江西",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 446,
+          "pool": 200281,
+          "min_score_high": 216,
+          "max_score_high": 661
+        },
+        {
+          "province_id": 37,
+          "province": "山东",
+          "ui_category": "综合",
+          "db_category": "3+3综合",
+          "rows": 544,
+          "pool": 681127,
+          "min_score_high": 150,
+          "max_score_high": 693
+        },
+        {
+          "province_id": 41,
+          "province": "河南",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 611,
+          "pool": 555040,
+          "min_score_high": 100,
+          "max_score_high": 710
+        },
+        {
+          "province_id": 41,
+          "province": "河南",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 587,
+          "pool": 352175,
+          "min_score_high": 100,
+          "max_score_high": 686
+        },
+        {
+          "province_id": 42,
+          "province": "湖北",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 573,
+          "pool": 247942,
+          "min_score_high": 120,
+          "max_score_high": 692
+        },
+        {
+          "province_id": 42,
+          "province": "湖北",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 653,
+          "pool": 138594,
+          "min_score_high": 1,
+          "max_score_high": 674
+        },
+        {
+          "province_id": 43,
+          "province": "湖南",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 591,
+          "pool": 318823,
+          "min_score_high": 100,
+          "max_score_high": 690
+        },
+        {
+          "province_id": 43,
+          "province": "湖南",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 559,
+          "pool": 141153,
+          "min_score_high": 100,
+          "max_score_high": 658
+        },
+        {
+          "province_id": 44,
+          "province": "广东",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 598,
+          "pool": 440208,
+          "min_score_high": 100,
+          "max_score_high": 697
+        },
+        {
+          "province_id": 44,
+          "province": "广东",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 573,
+          "pool": 292200,
+          "min_score_high": 100,
+          "max_score_high": 672
+        },
+        {
+          "province_id": 45,
+          "province": "广西",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 489,
+          "pool": 260440,
+          "min_score_high": 200,
+          "max_score_high": 688
+        },
+        {
+          "province_id": 45,
+          "province": "广西",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 460,
+          "pool": 119161,
+          "min_score_high": 200,
+          "max_score_high": 659
+        },
+        {
+          "province_id": 46,
+          "province": "海南",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 555,
+          "pool": 67408,
+          "min_score_high": 246,
+          "max_score_high": 800
+        },
+        {
+          "province_id": 46,
+          "province": "海南",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 486,
+          "pool": 22905,
+          "min_score_high": 315,
+          "max_score_high": 800
+        },
+        {
+          "province_id": 50,
+          "province": "重庆",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 502,
+          "pool": 139478,
+          "min_score_high": 180,
+          "max_score_high": 681
+        },
+        {
+          "province_id": 50,
+          "province": "重庆",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 473,
+          "pool": 73373,
+          "min_score_high": 180,
+          "max_score_high": 652
+        },
+        {
+          "province_id": 51,
+          "province": "四川",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 543,
+          "pool": 284789,
+          "min_score_high": 150,
+          "max_score_high": 692
+        },
+        {
+          "province_id": 51,
+          "province": "四川",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 515,
+          "pool": 177978,
+          "min_score_high": 150,
+          "max_score_high": 664
+        },
+        {
+          "province_id": 52,
+          "province": "贵州",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 640,
+          "pool": 207171,
+          "min_score_high": 44,
+          "max_score_high": 683
+        },
+        {
+          "province_id": 52,
+          "province": "贵州",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 580,
+          "pool": 90087,
+          "min_score_high": 88,
+          "max_score_high": 667
+        },
+        {
+          "province_id": 53,
+          "province": "云南",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 504,
+          "pool": 173282,
+          "min_score_high": 180,
+          "max_score_high": 683
+        },
+        {
+          "province_id": 53,
+          "province": "云南",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 476,
+          "pool": 112406,
+          "min_score_high": 180,
+          "max_score_high": 655
+        },
+        {
+          "province_id": 54,
+          "province": "西藏",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 0,
+          "pool": null,
+          "min_score_high": null,
+          "max_score_high": null
+        },
+        {
+          "province_id": 54,
+          "province": "西藏",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 0,
+          "pool": null,
+          "min_score_high": null,
+          "max_score_high": null
+        },
+        {
+          "province_id": 61,
+          "province": "陕西",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 592,
+          "pool": 169196,
+          "min_score_high": 101,
+          "max_score_high": 708
+        },
+        {
+          "province_id": 61,
+          "province": "陕西",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 547,
+          "pool": 73043,
+          "min_score_high": 101,
+          "max_score_high": 677
+        },
+        {
+          "province_id": 62,
+          "province": "甘肃",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 670,
+          "pool": 120866,
+          "min_score_high": 1,
+          "max_score_high": 670
+        },
+        {
+          "province_id": 62,
+          "province": "甘肃",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 647,
+          "pool": 57313,
+          "min_score_high": 1,
+          "max_score_high": 647
+        },
+        {
+          "province_id": 63,
+          "province": "青海",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 661,
+          "pool": 30377,
+          "min_score_high": 1,
+          "max_score_high": 661
+        },
+        {
+          "province_id": 63,
+          "province": "青海",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 637,
+          "pool": 16797,
+          "min_score_high": 1,
+          "max_score_high": 637
+        },
+        {
+          "province_id": 64,
+          "province": "宁夏",
+          "ui_category": "物理类",
+          "db_category": "物理类",
+          "rows": 492,
+          "pool": 44491,
+          "min_score_high": 150,
+          "max_score_high": 641
+        },
+        {
+          "province_id": 64,
+          "province": "宁夏",
+          "ui_category": "历史类",
+          "db_category": "历史类",
+          "rows": 467,
+          "pool": 21406,
+          "min_score_high": 150,
+          "max_score_high": 616
+        },
+        {
+          "province_id": 65,
+          "province": "新疆",
+          "ui_category": "理科",
+          "db_category": "理科",
+          "rows": 446,
+          "pool": 50499,
+          "min_score_high": 225,
+          "max_score_high": 670
+        },
+        {
+          "province_id": 65,
+          "province": "新疆",
+          "ui_category": "文科",
+          "db_category": "文科",
+          "rows": 446,
+          "pool": 23191,
+          "min_score_high": 196,
+          "max_score_high": 641
+        }
+      ],
+      "table_province_coverage": {
+        "admission_scores": [
+          {
+            "province_id": 11,
+            "rows": 692,
+            "schools": 643
+          },
+          {
+            "province_id": 12,
+            "rows": 837,
+            "schools": 822
+          },
+          {
+            "province_id": 13,
+            "rows": 3604,
+            "schools": 1807
+          },
+          {
+            "province_id": 14,
+            "rows": 3336,
+            "schools": 1732
+          },
+          {
+            "province_id": 15,
+            "rows": 2679,
+            "schools": 1363
+          },
+          {
+            "province_id": 21,
+            "rows": 2408,
+            "schools": 1291
+          },
+          {
+            "province_id": 22,
+            "rows": 2272,
+            "schools": 1233
+          },
+          {
+            "province_id": 23,
+            "rows": 2549,
+            "schools": 1325
+          },
+          {
+            "province_id": 31,
+            "rows": 668,
+            "schools": 650
+          },
+          {
+            "province_id": 32,
+            "rows": 2496,
+            "schools": 1323
+          },
+          {
+            "province_id": 33,
+            "rows": 1726,
+            "schools": 1355
+          },
+          {
+            "province_id": 34,
+            "rows": 3553,
+            "schools": 1828
+          },
+          {
+            "province_id": 35,
+            "rows": 2496,
+            "schools": 1375
+          },
+          {
+            "province_id": 36,
+            "rows": 3429,
+            "schools": 1751
+          },
+          {
+            "province_id": 37,
+            "rows": 1877,
+            "schools": 1714
+          },
+          {
+            "province_id": 41,
+            "rows": 2631,
+            "schools": 1363
+          },
+          {
+            "province_id": 42,
+            "rows": 2798,
+            "schools": 1480
+          },
+          {
+            "province_id": 43,
+            "rows": 3027,
+            "schools": 1612
+          },
+          {
+            "province_id": 44,
+            "rows": 2735,
+            "schools": 1465
+          },
+          {
+            "province_id": 45,
+            "rows": 3199,
+            "schools": 1672
+          },
+          {
+            "province_id": 46,
+            "rows": 1275,
+            "schools": 1209
+          },
+          {
+            "province_id": 50,
+            "rows": 2657,
+            "schools": 1424
+          },
+          {
+            "province_id": 51,
+            "rows": 3718,
+            "schools": 1888
+          },
+          {
+            "province_id": 52,
+            "rows": 3485,
+            "schools": 1799
+          },
+          {
+            "province_id": 53,
+            "rows": 1804,
+            "schools": 1041
+          },
+          {
+            "province_id": 54,
+            "rows": 170,
+            "schools": 103
+          },
+          {
+            "province_id": 61,
+            "rows": 1539,
+            "schools": 904
+          },
+          {
+            "province_id": 62,
+            "rows": 2956,
+            "schools": 1589
+          },
+          {
+            "province_id": 63,
+            "rows": 737,
+            "schools": 454
+          },
+          {
+            "province_id": 64,
+            "rows": 2021,
+            "schools": 1123
+          },
+          {
+            "province_id": 65,
+            "rows": 2419,
+            "schools": 1302
+          }
+        ],
+        "major_scores": [
+          {
+            "province_id": 11,
+            "rows": 1990,
+            "schools": 77
+          },
+          {
+            "province_id": 12,
+            "rows": 50,
+            "schools": 2
+          },
+          {
+            "province_id": 13,
+            "rows": 40879,
+            "schools": 1823
+          },
+          {
+            "province_id": 14,
+            "rows": 92,
+            "schools": 4
+          },
+          {
+            "province_id": 15,
+            "rows": 36392,
+            "schools": 1344
+          },
+          {
+            "province_id": 21,
+            "rows": 19089,
+            "schools": 1277
+          },
+          {
+            "province_id": 22,
+            "rows": 32,
+            "schools": 3
+          },
+          {
+            "province_id": 23,
+            "rows": 26,
+            "schools": 2
+          },
+          {
+            "province_id": 31,
+            "rows": 22,
+            "schools": 1
+          },
+          {
+            "province_id": 32,
+            "rows": 178,
+            "schools": 4
+          },
+          {
+            "province_id": 33,
+            "rows": 22134,
+            "schools": 1372
+          },
+          {
+            "province_id": 34,
+            "rows": 108,
+            "schools": 3
+          },
+          {
+            "province_id": 35,
+            "rows": 3818,
+            "schools": 377
+          },
+          {
+            "province_id": 36,
+            "rows": 156,
+            "schools": 4
+          },
+          {
+            "province_id": 37,
+            "rows": 30313,
+            "schools": 1721
+          },
+          {
+            "province_id": 41,
+            "rows": 1344,
+            "schools": 11
+          },
+          {
+            "province_id": 42,
+            "rows": 74,
+            "schools": 4
+          },
+          {
+            "province_id": 43,
+            "rows": 120,
+            "schools": 5
+          },
+          {
+            "province_id": 44,
+            "rows": 66,
+            "schools": 3
+          },
+          {
+            "province_id": 45,
+            "rows": 258,
+            "schools": 5
+          },
+          {
+            "province_id": 46,
+            "rows": 70,
+            "schools": 4
+          },
+          {
+            "province_id": 50,
+            "rows": 20467,
+            "schools": 1444
+          },
+          {
+            "province_id": 51,
+            "rows": 1148,
+            "schools": 16
+          },
+          {
+            "province_id": 52,
+            "rows": 34034,
+            "schools": 1837
+          },
+          {
+            "province_id": 53,
+            "rows": 134,
+            "schools": 5
+          },
+          {
+            "province_id": 61,
+            "rows": 198,
+            "schools": 4
+          },
+          {
+            "province_id": 62,
+            "rows": 92,
+            "schools": 4
+          },
+          {
+            "province_id": 63,
+            "rows": 13,
+            "schools": 2
+          },
+          {
+            "province_id": 64,
+            "rows": 40,
+            "schools": 3
+          },
+          {
+            "province_id": 65,
+            "rows": 71,
+            "schools": 3
+          }
+        ],
+        "enrollment_plans": [
+          {
+            "province_id": 11,
+            "rows": 10589,
+            "schools": 690
+          },
+          {
+            "province_id": 12,
+            "rows": 21182,
+            "schools": 839
+          },
+          {
+            "province_id": 13,
+            "rows": 42567,
+            "schools": 1841
+          },
+          {
+            "province_id": 14,
+            "rows": 62896,
+            "schools": 1750
+          },
+          {
+            "province_id": 15,
+            "rows": 43316,
+            "schools": 1382
+          },
+          {
+            "province_id": 21,
+            "rows": 20208,
+            "schools": 1327
+          },
+          {
+            "province_id": 22,
+            "rows": 36772,
+            "schools": 1260
+          },
+          {
+            "province_id": 23,
+            "rows": 44302,
+            "schools": 1347
+          },
+          {
+            "province_id": 31,
+            "rows": 11477,
+            "schools": 659
+          },
+          {
+            "province_id": 32,
+            "rows": 54050,
+            "schools": 1378
+          },
+          {
+            "province_id": 33,
+            "rows": 22289,
+            "schools": 1393
+          },
+          {
+            "province_id": 34,
+            "rows": 78634,
+            "schools": 1875
+          },
+          {
+            "province_id": 35,
+            "rows": 43807,
+            "schools": 1409
+          },
+          {
+            "province_id": 36,
+            "rows": 71756,
+            "schools": 1793
+          },
+          {
+            "province_id": 37,
+            "rows": 32157,
+            "schools": 1737
+          },
+          {
+            "province_id": 41,
+            "rows": 82164,
+            "schools": 1396
+          },
+          {
+            "province_id": 42,
+            "rows": 53952,
+            "schools": 1513
+          },
+          {
+            "province_id": 43,
+            "rows": 69396,
+            "schools": 1666
+          },
+          {
+            "province_id": 44,
+            "rows": 58698,
+            "schools": 1503
+          },
+          {
+            "province_id": 45,
+            "rows": 70400,
+            "schools": 1686
+          },
+          {
+            "province_id": 46,
+            "rows": 25702,
+            "schools": 1233
+          },
+          {
+            "province_id": 50,
+            "rows": 22941,
+            "schools": 1487
+          },
+          {
+            "province_id": 51,
+            "rows": 85819,
+            "schools": 1911
+          },
+          {
+            "province_id": 52,
+            "rows": 35295,
+            "schools": 1840
+          },
+          {
+            "province_id": 53,
+            "rows": 43880,
+            "schools": 1084
+          },
+          {
+            "province_id": 54,
+            "rows": 1226,
+            "schools": 145
+          },
+          {
+            "province_id": 61,
+            "rows": 38718,
+            "schools": 933
+          },
+          {
+            "province_id": 62,
+            "rows": 59572,
+            "schools": 1610
+          },
+          {
+            "province_id": 63,
+            "rows": 5155,
+            "schools": 479
+          },
+          {
+            "province_id": 64,
+            "rows": 25807,
+            "schools": 1144
+          },
+          {
+            "province_id": 65,
+            "rows": 31915,
+            "schools": 1491
+          }
+        ]
+      }
+    },
+    "score_segments": {
+      "groups": [
+        {
+          "province_id": 11,
+          "province": "北京",
+          "year": 2025,
+          "category": "3+3综合",
+          "rows": 347,
+          "sum_count": 65434,
+          "pool": 65434,
+          "min_score": 100,
+          "max_score": 698,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 12,
+          "province": "天津",
+          "year": 2025,
+          "category": "3+3综合",
+          "rows": 381,
+          "sum_count": 71938,
+          "pool": 71938,
+          "min_score": 300,
+          "max_score": 680,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 13,
+          "province": "河北",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 554,
+          "sum_count": 243685,
+          "pool": 243714,
+          "min_score": 140,
+          "max_score": 693,
+          "sum_minus_pool": -29,
+          "sum_minus_pool_ratio": 0.000119,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 21
+        },
+        {
+          "province_id": 13,
+          "province": "河北",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 554,
+          "sum_count": 363040,
+          "pool": 363040,
+          "min_score": 140,
+          "max_score": 693,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 14,
+          "province": "山西",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 229,
+          "sum_count": 35869,
+          "pool": 35877,
+          "min_score": 443,
+          "max_score": 671,
+          "sum_minus_pool": -8,
+          "sum_minus_pool_ratio": 0.000223,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 14,
+          "province": "山西",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 286,
+          "sum_count": 120275,
+          "pool": 120285,
+          "min_score": 419,
+          "max_score": 704,
+          "sum_minus_pool": -10,
+          "sum_minus_pool_ratio": 8.3e-05,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 15,
+          "province": "内蒙古",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 476,
+          "sum_count": 32644,
+          "pool": 32644,
+          "min_score": 200,
+          "max_score": 675,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 15,
+          "province": "内蒙古",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 505,
+          "sum_count": 83716,
+          "pool": 83716,
+          "min_score": 200,
+          "max_score": 704,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 21,
+          "province": "辽宁",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 520,
+          "sum_count": 56324,
+          "pool": 56324,
+          "min_score": 150,
+          "max_score": 669,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 21,
+          "province": "辽宁",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 556,
+          "sum_count": 143368,
+          "pool": 143368,
+          "min_score": 150,
+          "max_score": 750,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 22,
+          "province": "吉林",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 673,
+          "sum_count": 29639,
+          "pool": 29639,
+          "min_score": 1,
+          "max_score": 673,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 22,
+          "province": "吉林",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 704,
+          "sum_count": 79098,
+          "pool": 79098,
+          "min_score": 1,
+          "max_score": 704,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 23,
+          "province": "黑龙江",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 528,
+          "sum_count": 54707,
+          "pool": 54707,
+          "min_score": 130,
+          "max_score": 659,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 23,
+          "province": "黑龙江",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 565,
+          "sum_count": 117407,
+          "pool": 117407,
+          "min_score": 130,
+          "max_score": 694,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 31,
+          "province": "上海",
+          "year": 2025,
+          "category": "3+3综合",
+          "rows": 222,
+          "sum_count": 49276,
+          "pool": 49276,
+          "min_score": 402,
+          "max_score": 623,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 32,
+          "province": "江苏",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 177,
+          "sum_count": 56398,
+          "pool": 56398,
+          "min_score": 482,
+          "max_score": 658,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 32,
+          "province": "江苏",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 221,
+          "sum_count": 205975,
+          "pool": 205975,
+          "min_score": 463,
+          "max_score": 683,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 33,
+          "province": "浙江",
+          "year": 2025,
+          "category": "3+3综合",
+          "rows": 426,
+          "sum_count": 290790,
+          "pool": 290790,
+          "min_score": 268,
+          "max_score": 693,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 34,
+          "province": "安徽",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 469,
+          "sum_count": 141400,
+          "pool": 141400,
+          "min_score": 200,
+          "max_score": 668,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 34,
+          "province": "安徽",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 492,
+          "sum_count": 320779,
+          "pool": 320779,
+          "min_score": 200,
+          "max_score": 691,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 35,
+          "province": "福建",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 458,
+          "sum_count": 60252,
+          "pool": 60252,
+          "min_score": 215,
+          "max_score": 672,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 35,
+          "province": "福建",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 475,
+          "sum_count": 192096,
+          "pool": 192096,
+          "min_score": 215,
+          "max_score": 689,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 36,
+          "province": "江西",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 446,
+          "sum_count": 200281,
+          "pool": 200281,
+          "min_score": 216,
+          "max_score": 661,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 36,
+          "province": "江西",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 446,
+          "sum_count": 261140,
+          "pool": 261140,
+          "min_score": 231,
+          "max_score": 676,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 37,
+          "province": "山东",
+          "year": 2025,
+          "category": "3+3综合",
+          "rows": 544,
+          "sum_count": 681127,
+          "pool": 681127,
+          "min_score": 150,
+          "max_score": 693,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 37,
+          "province": "山东",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 523,
+          "sum_count": 369969,
+          "pool": 369969,
+          "min_score": 150,
+          "max_score": 672,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 37,
+          "province": "山东",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 544,
+          "sum_count": 305884,
+          "pool": 305884,
+          "min_score": 150,
+          "max_score": 693,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 41,
+          "province": "河南",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 587,
+          "sum_count": 352175,
+          "pool": 352175,
+          "min_score": 100,
+          "max_score": 686,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 41,
+          "province": "河南",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 611,
+          "sum_count": 555040,
+          "pool": 555040,
+          "min_score": 100,
+          "max_score": 710,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 42,
+          "province": "湖北",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 653,
+          "sum_count": 138908,
+          "pool": 138594,
+          "min_score": 1,
+          "max_score": 674,
+          "sum_minus_pool": 314,
+          "sum_minus_pool_ratio": 0.002266,
+          "monotonic_cumulative": false,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 42,
+          "province": "湖北",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 573,
+          "sum_count": 248543,
+          "pool": 247942,
+          "min_score": 120,
+          "max_score": 692,
+          "sum_minus_pool": 601,
+          "sum_minus_pool_ratio": 0.002424,
+          "monotonic_cumulative": false,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 43,
+          "province": "湖南",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 559,
+          "sum_count": 141153,
+          "pool": 141153,
+          "min_score": 100,
+          "max_score": 658,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 43,
+          "province": "湖南",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 591,
+          "sum_count": 318823,
+          "pool": 318823,
+          "min_score": 100,
+          "max_score": 690,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 44,
+          "province": "广东",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 573,
+          "sum_count": 292200,
+          "pool": 292200,
+          "min_score": 100,
+          "max_score": 672,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 44,
+          "province": "广东",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 598,
+          "sum_count": 440208,
+          "pool": 440208,
+          "min_score": 100,
+          "max_score": 697,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 45,
+          "province": "广西",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 460,
+          "sum_count": 119161,
+          "pool": 119161,
+          "min_score": 200,
+          "max_score": 659,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 45,
+          "province": "广西",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 489,
+          "sum_count": 260440,
+          "pool": 260440,
+          "min_score": 200,
+          "max_score": 688,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 486,
+          "sum_count": 22905,
+          "pool": 22905,
+          "min_score": 315,
+          "max_score": 800,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 555,
+          "sum_count": 67408,
+          "pool": 67408,
+          "min_score": 246,
+          "max_score": 800,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 50,
+          "province": "重庆",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 473,
+          "sum_count": 73373,
+          "pool": 73373,
+          "min_score": 180,
+          "max_score": 652,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 50,
+          "province": "重庆",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 502,
+          "sum_count": 139478,
+          "pool": 139478,
+          "min_score": 180,
+          "max_score": 681,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 51,
+          "province": "四川",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 515,
+          "sum_count": 177978,
+          "pool": 177978,
+          "min_score": 150,
+          "max_score": 664,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 51,
+          "province": "四川",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 543,
+          "sum_count": 284789,
+          "pool": 284789,
+          "min_score": 150,
+          "max_score": 692,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 52,
+          "province": "贵州",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 580,
+          "sum_count": 90087,
+          "pool": 90087,
+          "min_score": 88,
+          "max_score": 667,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 52,
+          "province": "贵州",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 640,
+          "sum_count": 207171,
+          "pool": 207171,
+          "min_score": 44,
+          "max_score": 683,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 53,
+          "province": "云南",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 476,
+          "sum_count": 112406,
+          "pool": 112406,
+          "min_score": 180,
+          "max_score": 655,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 53,
+          "province": "云南",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 504,
+          "sum_count": 173282,
+          "pool": 173282,
+          "min_score": 180,
+          "max_score": 683,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 61,
+          "province": "陕西",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 547,
+          "sum_count": 73037,
+          "pool": 73043,
+          "min_score": 101,
+          "max_score": 677,
+          "sum_minus_pool": -6,
+          "sum_minus_pool_ratio": 8.2e-05,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 61,
+          "province": "陕西",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 592,
+          "sum_count": 169185,
+          "pool": 169196,
+          "min_score": 101,
+          "max_score": 708,
+          "sum_minus_pool": -11,
+          "sum_minus_pool_ratio": 6.5e-05,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 62,
+          "province": "甘肃",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 647,
+          "sum_count": 57313,
+          "pool": 57313,
+          "min_score": 1,
+          "max_score": 647,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 62,
+          "province": "甘肃",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 670,
+          "sum_count": 120866,
+          "pool": 120866,
+          "min_score": 1,
+          "max_score": 670,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 63,
+          "province": "青海",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 637,
+          "sum_count": 16797,
+          "pool": 16797,
+          "min_score": 1,
+          "max_score": 637,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 63,
+          "province": "青海",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 661,
+          "sum_count": 30377,
+          "pool": 30377,
+          "min_score": 1,
+          "max_score": 661,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 64,
+          "province": "宁夏",
+          "year": 2025,
+          "category": "历史类",
+          "rows": 467,
+          "sum_count": 21406,
+          "pool": 21406,
+          "min_score": 150,
+          "max_score": 616,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 64,
+          "province": "宁夏",
+          "year": 2025,
+          "category": "物理类",
+          "rows": 492,
+          "sum_count": 44491,
+          "pool": 44491,
+          "min_score": 150,
+          "max_score": 641,
+          "sum_minus_pool": 0,
+          "sum_minus_pool_ratio": 0.0,
+          "monotonic_cumulative": true,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 65,
+          "province": "新疆",
+          "year": 2025,
+          "category": "文科",
+          "rows": 446,
+          "sum_count": 23217,
+          "pool": 23191,
+          "min_score": 196,
+          "max_score": 641,
+          "sum_minus_pool": 26,
+          "sum_minus_pool_ratio": 0.001121,
+          "monotonic_cumulative": false,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        },
+        {
+          "province_id": 65,
+          "province": "新疆",
+          "year": 2025,
+          "category": "理科",
+          "rows": 446,
+          "sum_count": 50377,
+          "pool": 50499,
+          "min_score": 225,
+          "max_score": 670,
+          "sum_minus_pool": -122,
+          "sum_minus_pool_ratio": 0.002416,
+          "monotonic_cumulative": false,
+          "guarded_rank_monotonic": true,
+          "zero_cumulative_rows": 0
+        }
+      ],
+      "duplicate_groups": 0,
+      "bad_values_2025": 0,
+      "bad_values_historical": 106
+    },
+    "raw_html": {
+      "parser_available": true,
+      "groups": [
+        {
+          "province": "内蒙古",
+          "province_id": 15,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/内蒙古/历史类.html",
+              "parsed_rows": 476,
+              "db_rows": 476,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "内蒙古",
+          "province_id": 15,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/内蒙古/物理类.html",
+              "parsed_rows": 505,
+              "db_rows": 505,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "北京",
+          "province_id": 11,
+          "category": "3+3综合",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/北京/物理类.html",
+              "parsed_rows": 347,
+              "db_rows": 347,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "吉林",
+          "province_id": 22,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/吉林/历史类.html",
+              "parsed_rows": 673,
+              "db_rows": 673,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "吉林",
+          "province_id": 22,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/吉林/物理类.html",
+              "parsed_rows": 704,
+              "db_rows": 704,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "四川",
+          "province_id": 51,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/四川/历史类.html",
+              "parsed_rows": 515,
+              "db_rows": 515,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "四川",
+          "province_id": 51,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/四川/物理类.html",
+              "parsed_rows": 543,
+              "db_rows": 543,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "宁夏",
+          "province_id": 64,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/宁夏/历史类_refetch.html",
+              "parsed_rows": 467,
+              "db_rows": 467,
+              "match": true
+            },
+            {
+              "file": "data/raw/segments_2025/宁夏/历史类.html",
+              "parsed_rows": 467,
+              "db_rows": 467,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "宁夏",
+          "province_id": 64,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/宁夏/物理类_refetch.html",
+              "parsed_rows": 0,
+              "db_rows": 492,
+              "match": false
+            },
+            {
+              "file": "data/raw/segments_2025/宁夏/物理类.html",
+              "parsed_rows": 492,
+              "db_rows": 492,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "安徽",
+          "province_id": 34,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/安徽/历史类.html",
+              "parsed_rows": 469,
+              "db_rows": 469,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "安徽",
+          "province_id": 34,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/安徽/物理类.html",
+              "parsed_rows": 492,
+              "db_rows": 492,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "山东",
+          "province_id": 37,
+          "category": "3+3综合",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/山东/物理类.html",
+              "parsed_rows": 543,
+              "db_rows": 544,
+              "match": false
+            }
+          ],
+          "any_match": false
+        },
+        {
+          "province": "山西",
+          "province_id": 14,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/山西/历史类_v2.html",
+              "parsed_rows": 115,
+              "db_rows": 229,
+              "match": false
+            },
+            {
+              "file": "data/raw/segments_2025/山西/历史类.html",
+              "parsed_rows": 0,
+              "db_rows": 229,
+              "match": false
+            }
+          ],
+          "any_match": false
+        },
+        {
+          "province": "山西",
+          "province_id": 14,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/山西/物理类_v2.html",
+              "parsed_rows": 143,
+              "db_rows": 286,
+              "match": false
+            },
+            {
+              "file": "data/raw/segments_2025/山西/物理类.html",
+              "parsed_rows": 143,
+              "db_rows": 286,
+              "match": false
+            }
+          ],
+          "any_match": false
+        },
+        {
+          "province": "广西",
+          "province_id": 45,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/广西/历史类.html",
+              "parsed_rows": 460,
+              "db_rows": 460,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "广西",
+          "province_id": 45,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/广西/物理类.html",
+              "parsed_rows": 489,
+              "db_rows": 489,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "江苏",
+          "province_id": 32,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/江苏/历史类.html",
+              "parsed_rows": 177,
+              "db_rows": 177,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "江苏",
+          "province_id": 32,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/江苏/物理类.html",
+              "parsed_rows": 221,
+              "db_rows": 221,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "河南",
+          "province_id": 41,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/河南/历史类.html",
+              "parsed_rows": 587,
+              "db_rows": 587,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "河南",
+          "province_id": 41,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/河南/物理类.html",
+              "parsed_rows": 611,
+              "db_rows": 611,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "海南",
+          "province_id": 46,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/海南/物理类.html",
+              "parsed_rows": 555,
+              "db_rows": 555,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "湖南",
+          "province_id": 43,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/湖南/历史类.html",
+              "parsed_rows": 559,
+              "db_rows": 559,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "湖南",
+          "province_id": 43,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/湖南/物理类.html",
+              "parsed_rows": 591,
+              "db_rows": 591,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "甘肃",
+          "province_id": 62,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/甘肃/历史类.html",
+              "parsed_rows": 647,
+              "db_rows": 647,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "甘肃",
+          "province_id": 62,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/甘肃/物理类.html",
+              "parsed_rows": 670,
+              "db_rows": 670,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "福建",
+          "province_id": 35,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/福建/历史类.html",
+              "parsed_rows": 458,
+              "db_rows": 458,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "福建",
+          "province_id": 35,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/福建/物理类.html",
+              "parsed_rows": 475,
+              "db_rows": 475,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "辽宁",
+          "province_id": 21,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/辽宁/历史类.html",
+              "parsed_rows": 520,
+              "db_rows": 520,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "辽宁",
+          "province_id": 21,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/辽宁/物理类_refetch.html",
+              "parsed_rows": 0,
+              "db_rows": 556,
+              "match": false
+            },
+            {
+              "file": "data/raw/segments_2025/辽宁/物理类.html",
+              "parsed_rows": 0,
+              "db_rows": 556,
+              "match": false
+            }
+          ],
+          "any_match": false
+        },
+        {
+          "province": "重庆",
+          "province_id": 50,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/重庆/历史类_refetch.html",
+              "parsed_rows": 473,
+              "db_rows": 473,
+              "match": true
+            },
+            {
+              "file": "data/raw/segments_2025/重庆/历史类.html",
+              "parsed_rows": 473,
+              "db_rows": 473,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "重庆",
+          "province_id": 50,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/重庆/物理类.html",
+              "parsed_rows": 502,
+              "db_rows": 502,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "陕西",
+          "province_id": 61,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/陕西/历史类.html",
+              "parsed_rows": 548,
+              "db_rows": 547,
+              "match": false
+            }
+          ],
+          "any_match": false
+        },
+        {
+          "province": "陕西",
+          "province_id": 61,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/陕西/物理类.html",
+              "parsed_rows": 593,
+              "db_rows": 592,
+              "match": false
+            }
+          ],
+          "any_match": false
+        },
+        {
+          "province": "青海",
+          "province_id": 63,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/青海/历史类.html",
+              "parsed_rows": 637,
+              "db_rows": 637,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "青海",
+          "province_id": 63,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/青海/物理类.html",
+              "parsed_rows": 661,
+              "db_rows": 661,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "黑龙江",
+          "province_id": 23,
+          "category": "历史类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/黑龙江/历史类.html",
+              "parsed_rows": 528,
+              "db_rows": 528,
+              "match": true
+            }
+          ],
+          "any_match": true
+        },
+        {
+          "province": "黑龙江",
+          "province_id": 23,
+          "category": "物理类",
+          "variants": [
+            {
+              "file": "data/raw/segments_2025/黑龙江/物理类.html",
+              "parsed_rows": 565,
+              "db_rows": 565,
+              "match": true
+            }
+          ],
+          "any_match": true
+        }
+      ]
+    },
+    "engine_smoke": {
+      "cases": [
+        {
+          "province_id": 11,
+          "province": "北京",
+          "category": "综合",
+          "pool": 65434,
+          "rank": 16358,
+          "school_stats": 599,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 12,
+          "province": "天津",
+          "category": "综合",
+          "pool": 71938,
+          "rank": 17984,
+          "school_stats": 825,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 13,
+          "province": "河北",
+          "category": "物理类",
+          "pool": 363040,
+          "rank": 90760,
+          "school_stats": 1153,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 13,
+          "province": "河北",
+          "category": "历史类",
+          "pool": 243714,
+          "rank": 60928,
+          "school_stats": 1040,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 14,
+          "province": "山西",
+          "category": "物理类",
+          "pool": 120285,
+          "rank": 30071,
+          "school_stats": 1085,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 14,
+          "province": "山西",
+          "category": "历史类",
+          "pool": 35877,
+          "rank": 8969,
+          "school_stats": 934,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 15,
+          "province": "内蒙古",
+          "category": "物理类",
+          "pool": 83716,
+          "rank": 20929,
+          "school_stats": 916,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 15,
+          "province": "内蒙古",
+          "category": "历史类",
+          "pool": 32644,
+          "rank": 8161,
+          "school_stats": 754,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 21,
+          "province": "辽宁",
+          "category": "物理类",
+          "pool": 143368,
+          "rank": 35842,
+          "school_stats": 942,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 21,
+          "province": "辽宁",
+          "category": "历史类",
+          "pool": 56324,
+          "rank": 14081,
+          "school_stats": 819,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 22,
+          "province": "吉林",
+          "category": "物理类",
+          "pool": 79098,
+          "rank": 19774,
+          "school_stats": 880,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 22,
+          "province": "吉林",
+          "category": "历史类",
+          "pool": 29639,
+          "rank": 7409,
+          "school_stats": 697,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 23,
+          "province": "黑龙江",
+          "category": "物理类",
+          "pool": 117407,
+          "rank": 29351,
+          "school_stats": 946,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 23,
+          "province": "黑龙江",
+          "category": "历史类",
+          "pool": 54707,
+          "rank": 13676,
+          "school_stats": 764,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 31,
+          "province": "上海",
+          "category": "综合",
+          "pool": 49276,
+          "rank": 12319,
+          "school_stats": 632,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 32,
+          "province": "江苏",
+          "category": "物理类",
+          "pool": 205975,
+          "rank": 51493,
+          "school_stats": 1037,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 32,
+          "province": "江苏",
+          "category": "历史类",
+          "pool": 56398,
+          "rank": 14099,
+          "school_stats": 908,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 33,
+          "province": "浙江",
+          "category": "综合",
+          "pool": 290790,
+          "rank": 72697,
+          "school_stats": 1390,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 34,
+          "province": "安徽",
+          "category": "物理类",
+          "pool": 320779,
+          "rank": 80194,
+          "school_stats": 1148,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 34,
+          "province": "安徽",
+          "category": "历史类",
+          "pool": 141400,
+          "rank": 35350,
+          "school_stats": 994,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 35,
+          "province": "福建",
+          "category": "物理类",
+          "pool": 192096,
+          "rank": 48024,
+          "school_stats": 1062,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 35,
+          "province": "福建",
+          "category": "历史类",
+          "pool": 60252,
+          "rank": 15063,
+          "school_stats": 919,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 36,
+          "province": "江西",
+          "category": "物理类",
+          "pool": 261140,
+          "rank": 65285,
+          "school_stats": 1139,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 36,
+          "province": "江西",
+          "category": "历史类",
+          "pool": 200281,
+          "rank": 50070,
+          "school_stats": 961,
+          "recommendations": 30,
+          "coverage": 0.0,
+          "tags": {
+            "冲": 15,
+            "稳": 15,
+            "保": 0
+          }
+        },
+        {
+          "province_id": 37,
+          "province": "山东",
+          "category": "综合",
+          "pool": 681127,
+          "rank": 170281,
+          "school_stats": 1757,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 41,
+          "province": "河南",
+          "category": "物理类",
+          "pool": 555040,
+          "rank": 138760,
+          "school_stats": 1223,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 41,
+          "province": "河南",
+          "category": "历史类",
+          "pool": 352175,
+          "rank": 88043,
+          "school_stats": 1106,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 42,
+          "province": "湖北",
+          "category": "物理类",
+          "pool": 247942,
+          "rank": 61985,
+          "school_stats": 1054,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 42,
+          "province": "湖北",
+          "category": "历史类",
+          "pool": 138594,
+          "rank": 34648,
+          "school_stats": 898,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 43,
+          "province": "湖南",
+          "category": "物理类",
+          "pool": 318823,
+          "rank": 79705,
+          "school_stats": 1105,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 43,
+          "province": "湖南",
+          "category": "历史类",
+          "pool": 141153,
+          "rank": 35288,
+          "school_stats": 942,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 44,
+          "province": "广东",
+          "category": "物理类",
+          "pool": 440208,
+          "rank": 110052,
+          "school_stats": 1009,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 44,
+          "province": "广东",
+          "category": "历史类",
+          "pool": 292200,
+          "rank": 73050,
+          "school_stats": 846,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 45,
+          "province": "广西",
+          "category": "物理类",
+          "pool": 260440,
+          "rank": 65110,
+          "school_stats": 1092,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 45,
+          "province": "广西",
+          "category": "历史类",
+          "pool": 119161,
+          "rank": 29790,
+          "school_stats": 913,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 46,
+          "province": "海南",
+          "category": "物理类",
+          "pool": 67408,
+          "rank": 16852,
+          "school_stats": 0,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 46,
+          "province": "海南",
+          "category": "历史类",
+          "pool": 22905,
+          "rank": 5726,
+          "school_stats": 0,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 50,
+          "province": "重庆",
+          "category": "物理类",
+          "pool": 139478,
+          "rank": 34869,
+          "school_stats": 995,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 50,
+          "province": "重庆",
+          "category": "历史类",
+          "pool": 73373,
+          "rank": 18343,
+          "school_stats": 848,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 51,
+          "province": "四川",
+          "category": "物理类",
+          "pool": 284789,
+          "rank": 71197,
+          "school_stats": 1155,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 51,
+          "province": "四川",
+          "category": "历史类",
+          "pool": 177978,
+          "rank": 44494,
+          "school_stats": 1016,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 52,
+          "province": "贵州",
+          "category": "物理类",
+          "pool": 207171,
+          "rank": 51792,
+          "school_stats": 1094,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 52,
+          "province": "贵州",
+          "category": "历史类",
+          "pool": 90087,
+          "rank": 22521,
+          "school_stats": 962,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 53,
+          "province": "云南",
+          "category": "物理类",
+          "pool": 173282,
+          "rank": 43320,
+          "school_stats": 1032,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 53,
+          "province": "云南",
+          "category": "历史类",
+          "pool": 112406,
+          "rank": 28101,
+          "school_stats": 874,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 61,
+          "province": "陕西",
+          "category": "物理类",
+          "pool": 169196,
+          "rank": 42299,
+          "school_stats": 977,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 61,
+          "province": "陕西",
+          "category": "历史类",
+          "pool": 73043,
+          "rank": 18260,
+          "school_stats": 810,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 62,
+          "province": "甘肃",
+          "category": "物理类",
+          "pool": 120866,
+          "rank": 30216,
+          "school_stats": 984,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 62,
+          "province": "甘肃",
+          "category": "历史类",
+          "pool": 57313,
+          "rank": 14328,
+          "school_stats": 804,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 63,
+          "province": "青海",
+          "category": "物理类",
+          "pool": 30377,
+          "rank": 7594,
+          "school_stats": 672,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 63,
+          "province": "青海",
+          "category": "历史类",
+          "pool": 16797,
+          "rank": 4199,
+          "school_stats": 476,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 64,
+          "province": "宁夏",
+          "category": "物理类",
+          "pool": 44491,
+          "rank": 11122,
+          "school_stats": 722,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 64,
+          "province": "宁夏",
+          "category": "历史类",
+          "pool": 21406,
+          "rank": 5351,
+          "school_stats": 547,
+          "recommendations": 30,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 6,
+            "稳": 15,
+            "保": 9
+          }
+        },
+        {
+          "province_id": 65,
+          "province": "新疆",
+          "category": "理科",
+          "pool": 50499,
+          "rank": 12624,
+          "school_stats": 13,
+          "recommendations": 18,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 2,
+            "稳": 0,
+            "保": 16
+          }
+        },
+        {
+          "province_id": 65,
+          "province": "新疆",
+          "category": "文科",
+          "pool": 23191,
+          "rank": 5797,
+          "school_stats": 13,
+          "recommendations": 14,
+          "coverage": 1.0,
+          "tags": {
+            "冲": 0,
+            "稳": 4,
+            "保": 10
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "universities": 2360,
+    "score_segments": 488152,
+    "admission_scores": 377962,
+    "major_scores": 3298297,
+    "enrollment_plans": 4951513,
+    "score_segments_by_year": [
+      {
+        "year": 1996,
+        "rows": 26,
+        "provinces": 1
+      },
+      {
+        "year": 1997,
+        "rows": 49,
+        "provinces": 1
+      },
+      {
+        "year": 1998,
+        "rows": 28,
+        "provinces": 1
+      },
+      {
+        "year": 1999,
+        "rows": 42,
+        "provinces": 2
+      },
+      {
+        "year": 2000,
+        "rows": 152,
+        "provinces": 4
+      },
+      {
+        "year": 2001,
+        "rows": 1554,
+        "provinces": 6
+      },
+      {
+        "year": 2002,
+        "rows": 3365,
+        "provinces": 9
+      },
+      {
+        "year": 2003,
+        "rows": 4042,
+        "provinces": 14
+      },
+      {
+        "year": 2004,
+        "rows": 5017,
+        "provinces": 13
+      },
+      {
+        "year": 2005,
+        "rows": 9771,
+        "provinces": 17
+      },
+      {
+        "year": 2006,
+        "rows": 9778,
+        "provinces": 19
+      },
+      {
+        "year": 2007,
+        "rows": 12820,
+        "provinces": 22
+      },
+      {
+        "year": 2008,
+        "rows": 15947,
+        "provinces": 23
+      },
+      {
+        "year": 2009,
+        "rows": 14879,
+        "provinces": 23
+      },
+      {
+        "year": 2010,
+        "rows": 16613,
+        "provinces": 26
+      },
+      {
+        "year": 2011,
+        "rows": 17471,
+        "provinces": 26
+      },
+      {
+        "year": 2012,
+        "rows": 19382,
+        "provinces": 25
+      },
+      {
+        "year": 2013,
+        "rows": 22302,
+        "provinces": 28
+      },
+      {
+        "year": 2014,
+        "rows": 26211,
+        "provinces": 29
+      },
+      {
+        "year": 2015,
+        "rows": 24226,
+        "provinces": 28
+      },
+      {
+        "year": 2016,
+        "rows": 23719,
+        "provinces": 28
+      },
+      {
+        "year": 2017,
+        "rows": 25211,
+        "provinces": 28
+      },
+      {
+        "year": 2018,
+        "rows": 28204,
+        "provinces": 29
+      },
+      {
+        "year": 2019,
+        "rows": 29273,
+        "provinces": 29
+      },
+      {
+        "year": 2020,
+        "rows": 28751,
+        "provinces": 29
+      },
+      {
+        "year": 2021,
+        "rows": 29836,
+        "provinces": 29
+      },
+      {
+        "year": 2022,
+        "rows": 29867,
+        "provinces": 29
+      },
+      {
+        "year": 2023,
+        "rows": 30233,
+        "provinces": 29
+      },
+      {
+        "year": 2024,
+        "rows": 30489,
+        "provinces": 29
+      },
+      {
+        "year": 2025,
+        "rows": 28894,
+        "provinces": 30
+      }
+    ],
+    "admission_scores_by_year": [
+      {
+        "year": 2019,
+        "rows": 57,
+        "provinces": 20
+      },
+      {
+        "year": 2020,
+        "rows": 115,
+        "provinces": 20
+      },
+      {
+        "year": 2021,
+        "rows": 76944,
+        "provinces": 31
+      },
+      {
+        "year": 2022,
+        "rows": 76733,
+        "provinces": 31
+      },
+      {
+        "year": 2023,
+        "rows": 75480,
+        "provinces": 31
+      },
+      {
+        "year": 2024,
+        "rows": 76840,
+        "provinces": 31
+      },
+      {
+        "year": 2025,
+        "rows": 71793,
+        "provinces": 31
+      }
+    ],
+    "major_scores_by_year": [
+      {
+        "year": 2021,
+        "rows": 681871,
+        "provinces": 31
+      },
+      {
+        "year": 2022,
+        "rows": 675665,
+        "provinces": 31
+      },
+      {
+        "year": 2023,
+        "rows": 745556,
+        "provinces": 31
+      },
+      {
+        "year": 2024,
+        "rows": 981797,
+        "provinces": 31
+      },
+      {
+        "year": 2025,
+        "rows": 213408,
+        "provinces": 30
+      }
+    ],
+    "enrollment_plans_by_year": [
+      {
+        "year": 2021,
+        "rows": 827443,
+        "provinces": 31
+      },
+      {
+        "year": 2022,
+        "rows": 845925,
+        "provinces": 31
+      },
+      {
+        "year": 2023,
+        "rows": 885415,
+        "provinces": 31
+      },
+      {
+        "year": 2024,
+        "rows": 1086088,
+        "provinces": 31
+      },
+      {
+        "year": 2025,
+        "rows": 1306642,
+        "provinces": 31
+      }
+    ]
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "MISSING_MIN_RANK",
+      "message": "Some admission_scores rows lack min_rank and are ignored by school-stat loading.",
+      "detail": {
+        "count": 24204
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "MISSING_MIN_SCORE",
+      "message": "Some admission_scores rows lack min_score but retain min_rank; rank-based prediction remains usable.",
+      "detail": {
+        "count": 730
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "KNOWN_DATA_GAP",
+      "message": "西藏 物理类 score_segments absent",
+      "detail": {
+        "reason": "Tibet does not usually publish a public one-score-one-rank table."
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "KNOWN_DATA_GAP",
+      "message": "西藏 历史类 score_segments absent",
+      "detail": {
+        "reason": "Tibet does not usually publish a public one-score-one-rank table."
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "KNOWN_DATA_GAP",
+      "message": "西藏 missing from major_scores 2025",
+      "detail": {
+        "reason": "2025 Tibet major-level admission scores are absent in the local source set."
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "HISTORICAL_SEGMENT_VALUES",
+      "message": "Historical score_segments has negative or out-of-range values outside the 2025 app path.",
+      "detail": {
+        "count": 106
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "ZERO_CUMULATIVE_PLACEHOLDER",
+      "message": "河北 历史类 has zero-count top placeholder rows; rank lookup now guards against rank=0.",
+      "detail": {
+        "count": 21
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "河北 历史类 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": -29,
+        "ratio": 0.000119,
+        "rows": 554,
+        "pool": 243714
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "山西 历史类 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": -8,
+        "ratio": 0.000223,
+        "rows": 229,
+        "pool": 35877
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "山西 物理类 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": -10,
+        "ratio": 8.3e-05,
+        "rows": 286,
+        "pool": 120285
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "NON_MONOTONIC_SOURCE_CUMULATIVE",
+      "message": "湖北 历史类 source cumulative rank table has local downward glitches; score_to_rank applies a monotonic guard.",
+      "detail": {}
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "湖北 历史类 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": 314,
+        "ratio": 0.002266,
+        "rows": 653,
+        "pool": 138594
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "NON_MONOTONIC_SOURCE_CUMULATIVE",
+      "message": "湖北 物理类 source cumulative rank table has local downward glitches; score_to_rank applies a monotonic guard.",
+      "detail": {}
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "湖北 物理类 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": 601,
+        "ratio": 0.002424,
+        "rows": 573,
+        "pool": 247942
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "陕西 历史类 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": -6,
+        "ratio": 8.2e-05,
+        "rows": 547,
+        "pool": 73043
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "陕西 物理类 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": -11,
+        "ratio": 6.5e-05,
+        "rows": 592,
+        "pool": 169196
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "NON_MONOTONIC_SOURCE_CUMULATIVE",
+      "message": "新疆 文科 source cumulative rank table has local downward glitches; score_to_rank applies a monotonic guard.",
+      "detail": {}
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "新疆 文科 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": 26,
+        "ratio": 0.001121,
+        "rows": 446,
+        "pool": 23191
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "NON_MONOTONIC_SOURCE_CUMULATIVE",
+      "message": "新疆 理科 source cumulative rank table has local downward glitches; score_to_rank applies a monotonic guard.",
+      "detail": {}
+    },
+    {
+      "severity": "warning",
+      "code": "SEGMENT_SUM_MISMATCH",
+      "message": "新疆 理科 SUM(count) does not equal MAX(cumulative)",
+      "detail": {
+        "diff": -122,
+        "ratio": 0.002416,
+        "rows": 446,
+        "pool": 50499
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "RAW_DB_MISMATCH",
+      "message": "Raw 2025 HTML for 山东 3+3综合 is not exactly comparable to DB rows",
+      "detail": {
+        "variants": [
+          {
+            "file": "data/raw/segments_2025/山东/物理类.html",
+            "parsed_rows": 543,
+            "db_rows": 544,
+            "match": false
+          }
+        ]
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "RAW_DB_MISMATCH",
+      "message": "Raw 2025 HTML for 山西 历史类 is not exactly comparable to DB rows",
+      "detail": {
+        "variants": [
+          {
+            "file": "data/raw/segments_2025/山西/历史类_v2.html",
+            "parsed_rows": 115,
+            "db_rows": 229,
+            "match": false
+          },
+          {
+            "file": "data/raw/segments_2025/山西/历史类.html",
+            "parsed_rows": 0,
+            "db_rows": 229,
+            "match": false
+          }
+        ]
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "RAW_DB_MISMATCH",
+      "message": "Raw 2025 HTML for 山西 物理类 is not exactly comparable to DB rows",
+      "detail": {
+        "variants": [
+          {
+            "file": "data/raw/segments_2025/山西/物理类_v2.html",
+            "parsed_rows": 143,
+            "db_rows": 286,
+            "match": false
+          },
+          {
+            "file": "data/raw/segments_2025/山西/物理类.html",
+            "parsed_rows": 143,
+            "db_rows": 286,
+            "match": false
+          }
+        ]
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "RAW_DB_MISMATCH",
+      "message": "Raw 2025 HTML for 辽宁 物理类 is not exactly comparable to DB rows",
+      "detail": {
+        "variants": [
+          {
+            "file": "data/raw/segments_2025/辽宁/物理类_refetch.html",
+            "parsed_rows": 0,
+            "db_rows": 556,
+            "match": false
+          },
+          {
+            "file": "data/raw/segments_2025/辽宁/物理类.html",
+            "parsed_rows": 0,
+            "db_rows": 556,
+            "match": false
+          }
+        ]
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "RAW_DB_MISMATCH",
+      "message": "Raw 2025 HTML for 陕西 历史类 is not exactly comparable to DB rows",
+      "detail": {
+        "variants": [
+          {
+            "file": "data/raw/segments_2025/陕西/历史类.html",
+            "parsed_rows": 548,
+            "db_rows": 547,
+            "match": false
+          }
+        ]
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "RAW_DB_MISMATCH",
+      "message": "Raw 2025 HTML for 陕西 物理类 is not exactly comparable to DB rows",
+      "detail": {
+        "variants": [
+          {
+            "file": "data/raw/segments_2025/陕西/物理类.html",
+            "parsed_rows": 593,
+            "db_rows": 592,
+            "match": false
+          }
+        ]
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "ENGINE_LOW_COVERAGE",
+      "message": "江西 历史类 safety-slot coverage below 90%",
+      "detail": {
+        "coverage": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "hard_failures": 0,
+    "warnings": 27,
+    "status": "PASS"
+  }
+}

@@ -72,6 +72,20 @@ r_low = dl.score_to_rank(31, 2025, '综合', 100)
 pool = dl.get_pool_total(31, 2025, '综合')
 ok(f"上海 score=100 (below min) → rank={r_low} ≈ pool={pool}") if r_low and pool and abs(r_low - pool) < 10 else fail("上海 score=100 below min", f"rank={r_low}, pool={pool}")
 
+# Zero-count top placeholder rows must never surface as rank=0.
+zero_top_rows = dl.conn.execute("""
+    SELECT province_id, province, category, score_high
+    FROM score_segments
+    WHERE year=2025 AND cumulative=0
+    ORDER BY province_id, category, score_high DESC
+    LIMIT 10
+""").fetchall()
+for z in zero_top_rows:
+    zr = dl.score_to_rank(z['province_id'], 2025, z['category'], z['score_high'])
+    ok(f"{z['province']} {z['category']} score={z['score_high']} zero-row → rank={zr}") if zr and zr >= 1 else fail(
+        f"{z['province']} {z['category']} zero-row returned invalid rank", f"rank={zr}"
+    )
+
 # Round-trip: score → rank → score should recover original score
 for pid, cat, score in [(44, '物理类', 600), (11, '综合', 640), (33, '综合', 620)]:
     rank = dl.score_to_rank(pid, 2025, cat, score)
