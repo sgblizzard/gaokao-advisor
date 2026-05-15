@@ -229,6 +229,7 @@ def profile_to_query(profile: StudentProfile, dl) -> tuple:
         advisor_output = MajorAdvisor().advise(
             profile.family,
             has_major_keywords=bool(profile.major_keywords),
+            category=profile.category,
         )
         # Apply weight adjustments
         w_tier  = advisor_output.w_tier

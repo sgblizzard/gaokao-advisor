@@ -172,14 +172,22 @@ class Handler(SimpleHTTPRequestHandler):
         coverage = _engine.coverage_probability(recs)
 
         advisor_note = adv.narrative if adv is not None else ''
-        advisor_top  = (
-            [
+        advisor_top  = []
+        if adv is not None:
+            by_idx = {a.major_idx: a for a in adv.major_advice}
+            ordered_advice = []
+            seen = set()
+            for idx in adv.narrative_top3_indices:
+                item = by_idx.get(idx)
+                if item is not None:
+                    ordered_advice.append(item)
+                    seen.add(idx)
+            ordered_advice.extend(a for a in adv.major_advice if a.major_idx not in seen)
+            advisor_top = [
                 {'major_name': a.major_name, 'recommendation': a.recommendation,
                  'fit_score': a.fit_score, 'reasons': a.reasons[:2]}
-                for a in adv.major_advice[:6]
+                for a in ordered_advice[:6]
             ]
-            if adv is not None else []
-        )
 
         json_response(self, {
             'student_rank':         query.student_rank,

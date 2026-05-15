@@ -135,7 +135,8 @@ class AdvisorOutput:
     recommended_indices: List[int]   # fit_score ≥ 0.65
     cautioned_indices:   List[int]   # fit_score < 0.35
 
-    # Full scored list for all 15 categories
+    # Full scored list for all 15 categories, sorted by advisor rank.
+    # fit_score remains the base fit; ordering also considers family/career priority.
     major_advice: List[MajorAdvice]
 
     # Suggested utility function weights
@@ -151,7 +152,7 @@ class AdvisorOutput:
     narrative: str
 
     # Priority-ordered top-3 major indices (same order as narrative; used for keyword injection)
-    # Sorted by (fit_score + narrative_priority×0.35) descending, filtered to 推荐/可考虑
+    # Sorted by advisor rank, filtered to 推荐/可考虑
     narrative_top3_indices: List[int]
 
     # Machine-readable flags for downstream logic
@@ -177,16 +178,59 @@ class MajorAdvisor:
         '激进': (0.30, 0.20),
     }
 
-    def advise(self, fp: FamilyProfile, has_major_keywords: bool = False) -> AdvisorOutput:
+    _PATH_CLARITY: dict = {
+        0: 0.90, 1: 0.82, 2: 0.80, 3: 0.70, 4: 0.72,
+        5: 0.58, 6: 0.70, 7: 0.78, 8: 0.82, 9: 0.50,
+        10: 0.55, 11: 0.55, 12: 0.48, 13: 0.45, 14: 0.62,
+    }
+
+    _CATEGORY_SCORE_BONUS: dict = {
+        '历史类': {
+            0: -0.08, 1: -0.24, 2: -0.22, 11: -0.14,
+            4: 0.05, 5: 0.08, 6: 0.08, 8: 0.08, 9: 0.08,
+            10: 0.06, 12: 0.06, 14: 0.04,
+        },
+        '文科': {
+            0: -0.08, 1: -0.24, 2: -0.22, 11: -0.14,
+            4: 0.05, 5: 0.08, 6: 0.08, 8: 0.08, 9: 0.08,
+            10: 0.06, 12: 0.06, 14: 0.04,
+        },
+    }
+
+    _BG_SCORE_BONUS: dict = {
+        'medical':    {7: 0.28},
+        'legal':      {6: 0.24},
+        'finance':    {4: 0.22},
+        'education':  {8: 0.24},
+        'technical':  {0: 0.14, 1: 0.14},
+        'business':   {4: 0.22, 5: 0.22},
+        'government': {6: 0.22, 5: 0.22, 8: 0.12},
+        'military':   {8: 0.18, 5: 0.14, 6: 0.14},
+    }
+
+    _BG_REASON: dict = {
+        'medical': '家有医疗背景，对培养周期、实习和执业路径更熟悉',
+        'legal': '父母有法律背景，法学入行信息和实习资源更清楚',
+        'finance': '家有金融背景，实习和入行路径更清楚',
+        'education': '教育家庭对教师职业和培养路径有直接了解',
+        'technical': '家有技术背景，学习路线和求职判断有直接参考',
+        'business': '商业家庭背景，与经济、管理类路径更匹配',
+        'government': '父母有体制内背景，公共事务和管理路径信息更清楚',
+        'military': '军警家庭背景，纪律性和公共服务路径匹配度较高',
+    }
+
+    def advise(self, fp: FamilyProfile, has_major_keywords: bool = False,
+               category: str = '') -> AdvisorOutput:
         """
         Generate advice for a given FamilyProfile.
 
         fp:                  family/personal background
         has_major_keywords:  True if student already specified major preferences
+        category:            student's exam category, e.g. '物理类' / '历史类'
         """
         advice_list = sorted(
-            [self._score_major(i, fp) for i in range(15)],
-            key=lambda a: -a.fit_score,
+            [self._score_major(i, fp, category) for i in range(15)],
+            key=lambda a: -self._advisor_rank(a, fp),
         )
 
         recommended = [a.major_idx for a in advice_list if a.fit_score >= 0.65]
@@ -205,7 +249,7 @@ class MajorAdvisor:
         # Priority-sorted top-3 (matches narrative display order)
         narrative_top3 = sorted(
             [a for a in advice_list if a.recommendation in ('推荐', '可考虑')],
-            key=lambda a: -(a.fit_score + self._narrative_priority(a.major_idx, fp) * 0.35)
+            key=lambda a: -self._advisor_rank(a, fp)
         )[:3]
         narrative_top3_indices = [a.major_idx for a in narrative_top3]
 
@@ -225,19 +269,37 @@ class MajorAdvisor:
 
     # ── Private: score one major category ─────────────────────────────────────
 
-    def _score_major(self, idx: int, fp: FamilyProfile) -> MajorAdvice:
+    def _score_major(self, idx: int, fp: FamilyProfile,
+                     category: str = '') -> MajorAdvice:
         md = _MAJOR_DATA[idx]
         reasons: List[str] = []
 
         # Base quality score: weighted blend of employ, income, and time-to-job
         time_factor = max(0.0, 1.0 - (md.years - 4.0) / 8.0)  # 4yr→1.0, 12yr→0.0
-        score = 0.50 * md.employ + 0.30 * md.income + 0.20 * time_factor
+        path_clarity = self._PATH_CLARITY.get(idx, 0.55)
+        score = (
+            0.40 * md.employ
+            + 0.25 * md.income
+            + 0.20 * time_factor
+            + 0.15 * path_clarity
+        )
+
+        category_bonus = self._CATEGORY_SCORE_BONUS.get(category, {}).get(idx, 0.0)
+        if category_bonus:
+            score += category_bonus
+            if category_bonus < 0:
+                reasons.append(f'{category}报考该方向存在科类/选科适配压力')
+            else:
+                reasons.append(f'{category}与该方向适配度较高')
 
         # ── Economic tier adjustments ──────────────────────────────────────────
         if fp.economic_tier in ('贫困', '工薪'):
             if md.connx <= 0.15 and md.income >= 0.70:
-                score += 0.12
+                score += 0.08
                 reasons.append('就业不依赖人脉，收入较高，适合普通家庭')
+            if path_clarity >= 0.80:
+                score += 0.05
+                reasons.append('职业路径较清晰，试错成本相对可控')
             if md.connx >= 0.45:
                 score -= 0.15
                 reasons.append('高度依赖人脉资源，普通家庭积累有限')
@@ -257,47 +319,31 @@ class MajorAdvisor:
 
         # ── Parental background boosts ─────────────────────────────────────────
         pb = fp.parental_background
-        if 'government' in pb and idx in (6, 5):
-            score += 0.15
-            reasons.append('父母有政府背景，政法/管理方向有资源优势')
-        if 'medical' in pb and idx == 7:
-            score += 0.20
-            reasons.append('家有医疗背景，规培就业有显著资源优势')
-            # Remove long-training penalty if medical background covers it
-            score += 0.18 if (md.long_train and fp.family_support_years < 8) else 0
-            reasons = [r for r in reasons if '培养周期' not in r]
-            if md.long_train and fp.family_support_years < 8:
-                reasons.append('医疗家庭背景可弥补长培训周期风险')
-        if 'legal' in pb and idx == 6:
-            score += 0.18
-            reasons.append('父母有法律背景，法学入行门槛显著降低')
-        if 'finance' in pb and idx == 4:
-            score += 0.15
-            reasons.append('家有金融背景，实习和入行资源充足')
-        if 'technical' in pb and idx in (0, 1):
-            score += 0.08
-            reasons.append('家有技术背景，学习和求职有直接参考')
-        if 'business' in pb and idx in (4, 5):
-            score += 0.12
-            reasons.append('创业/商业家庭背景，管理类/经济类有直接用武之地')
-        if 'education' in pb and idx == 8:
-            score += 0.08
-            reasons.append('教育家庭对教师职业有直观了解')
+        for bg in pb:
+            bg_bonus = self._BG_SCORE_BONUS.get(bg, {}).get(idx, 0.0)
+            if not bg_bonus:
+                continue
+            score += bg_bonus
+            reasons.append(self._BG_REASON.get(bg, '家庭背景与该方向匹配'))
+            if bg == 'medical' and idx == 7 and md.long_train and fp.family_support_years < 8:
+                score += 0.12
+                reasons = [r for r in reasons if '培养周期' not in r]
+                reasons.append('医疗家庭背景可部分抵消长培训周期风险')
 
         # ── Career priority alignment ──────────────────────────────────────────
         cp = fp.career_priority
 
         if cp == '就业稳定':
             if md.employ >= 0.90:
-                score += 0.10
+                score += 0.08
                 reasons.append(f'就业率{md.employ*100:.0f}%，符合稳定就业目标')
             if idx in (8, 7, 2, 14):   # 师范, 医学, 机械(国企), 农林(基层选调)
-                score += 0.05
+                score += 0.08
                 reasons.append('存在稳定编制或规范化职业路径')
 
         elif cp == '收入最大化':
             if md.income >= 0.80:
-                score += 0.12
+                score += 0.10
                 reasons.append('5年薪资预期高，收入天花板较高')
             elif md.income < 0.58:
                 score -= 0.12
@@ -305,26 +351,31 @@ class MajorAdvisor:
 
         elif cp == '个人发展':
             if md.tier >= 0.65:
-                score += 0.08
+                score += 0.06
                 reasons.append('名校光环在晋升路径中有明显加成')
 
         elif cp == '社会地位':
             if md.tier >= 0.70:
-                score += 0.10
+                score += 0.08
                 reasons.append('名校＋此专业社会认可度高')
             if idx in (7, 6):
-                score += 0.08
+                score += 0.12
                 reasons.append('职业本身社会认可度高（医生/律师）')
 
-        # '个人兴趣' / '未确定': no priority adjustment; other factors dominate
+        elif cp == '未确定':
+            if path_clarity >= 0.80:
+                score += 0.04
+                reasons.append('职业路径清晰，适合目标尚未明确时优先比较')
+
+        # '个人兴趣': no priority adjustment; other factors dominate
 
         # ── First-generation college student ──────────────────────────────────
         if fp.first_gen_college:
             if md.connx >= 0.45:
                 score -= 0.10
                 reasons.append('第一代大学生缺乏行业人脉，此专业人脉依赖度高')
-            if idx in (0, 8, 2):   # 计算机, 师范, 机械 — clear structured paths
-                score += 0.05
+            if path_clarity >= 0.80:
+                score += 0.04
                 reasons.append('职业路径清晰，适合第一代大学生规划')
 
         # ── Postgrad willingness ───────────────────────────────────────────────
@@ -406,11 +457,11 @@ class MajorAdvisor:
         'medical':    {7},
         'legal':      {6},
         'finance':    {4},
-        'government': {6, 5},
+        'government': {6, 5, 8},
         'technical':  {0, 1},
         'business':   {4, 5},
         'education':  {8},
-        'military':   {8},    # 师范/公务员路径
+        'military':   {8, 5, 6},    # 师范/公共服务路径
     }
 
     # Which major indices align with each career priority
@@ -418,8 +469,9 @@ class MajorAdvisor:
         '就业稳定':   {8, 7, 2, 14},
         '收入最大化': {0, 1, 4},
         '社会地位':   {7, 6},
-        '个人发展':   {0, 5},
+        '个人发展':   {0, 4, 5, 11},
         '个人兴趣':   set(),   # no override — let background dominate
+        '未确定':     {0, 2, 8},
     }
 
     def _narrative_priority(self, major_idx: int, fp: FamilyProfile) -> int:
@@ -435,6 +487,10 @@ class MajorAdvisor:
         if major_idx in cp_indices:
             p += 2       # career goal alignment
         return p
+
+    def _advisor_rank(self, advice: MajorAdvice, fp: FamilyProfile) -> float:
+        """Final ordering value. fit_score is not changed; rank includes pathway priority."""
+        return advice.fit_score + self._narrative_priority(advice.major_idx, fp) * 0.22
 
     # ── Private: weight suggestions ────────────────────────────────────────────
 
@@ -507,13 +563,10 @@ class MajorAdvisor:
 
         # Top recommendations — sort by fit_score, then by background/career relevance
         candidates = [a for a in advice_list if a.recommendation in ('推荐', '可考虑')]
-        # Priority multiplier 0.35 per priority point:
-        #   bg-match (p=3) → +1.05 bonus; always surfaces even when competing majors
-        #   are clamped at 1.000 with career-alignment bonus (p=2 → +0.70).
-        #   Minimum bg-matched score to beat clamped+career-aligned: ≥0.65+ε (推荐).
+        # Advisor rank keeps the display order aligned with keyword injection.
         top = sorted(
             candidates,
-            key=lambda a: -(a.fit_score + self._narrative_priority(a.major_idx, fp) * 0.35)
+            key=lambda a: -self._advisor_rank(a, fp)
         )[:3]
         if top:
             lines.append('【推荐方向】')

@@ -24,7 +24,7 @@
 来源：
 
 - 教育部政府门户网站，本科专业目录栏目：`https://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_gdjy/gdjy_bkzysz/bkzysz_bkzyml/`
-- 《普通高等学校本科专业目录（2024年）》PDF：`https://www.moe.gov.cn/srcsite/A08/moe_1034/s4930/202403/W020240319305498791768.pdf`
+- 《普通高等学校本科专业目录（2026年）》PDF：`https://www.moe.gov.cn/srcsite/A08/moe_1034/s3882/202604/W020260427440749576927.pdf`
 
 算法含义：
 
@@ -249,5 +249,4 @@
 3. 建立专业门类到职业路径的映射。
 4. 建立专业门类到科类/选科约束的映射。
 5. 把当前 `engine/advisor.py` 参数逐项登记为 L0-L4。
-6. 写 `PARAMETER_MODEL.md`，再决定怎么改算法。
-
+6. 解析 2026 本科专业目录，替换当前硬编码专业关键词。
