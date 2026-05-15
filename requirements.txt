@@ -1,0 +1,2 @@
+# No dependencies required — app.py uses Python stdlib only.
+# Python 3.8+ recommended.

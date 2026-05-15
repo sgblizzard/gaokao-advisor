@@ -1,6 +1,23 @@
+.DS_Store
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
-data/raw/
-*.db
+.venv/
 .claude/
+
+# Local database and raw data are distributed separately.
+*.db
+*.db-*
+data/*
+!data/
+!data/README.md
+
+# Runtime logs and generated local reports.
+*.log
+reports/quality_audit_*.json
+reports/quality_audit_*.md
+sim20_report.*
+
+# Local helper / external data dumps.
+start.sh
+research/*.sql
