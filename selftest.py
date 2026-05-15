@@ -10,7 +10,7 @@ import sys, math, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from engine.data_loader import DataLoader
-from engine.recommend import RecommendationEngine, Query
+from engine.recommend import RecommendationEngine, Query, is_regular_major_score_row
 from engine.utility import Preferences
 from engine.profile import StudentProfile, profile_to_query, PROVINCES
 
@@ -206,6 +206,21 @@ recs_kw = engine.recommend(q_kw)
 matching = sum(1 for r in recs_kw if r.major_match)
 non_matching = sum(1 for r in recs_kw if not r.major_match)
 ok(f"广东 CS: {matching} matching, {non_matching} non-matching (fallback)") if matching > 0 else fail("No matching major results")
+
+ok("regular major row helper accepts ordinary rows") if is_regular_major_score_row('本科批', '普通类', '计算机科学与技术') else fail("ordinary major row rejected")
+ok("regular major row helper accepts 民族学 as ordinary major") if is_regular_major_score_row('本科批', '普通类', '民族学') else fail("民族学 ordinary major rejected")
+ok("regular major row helper rejects 中外合作 rows") if not is_regular_major_score_row('本科批', '中外合作办学', '计算机科学与技术') else fail("中外合作 row accepted")
+ok("regular major row helper rejects 预科 rows") if not is_regular_major_score_row('本科二批及预科', '普通类', '少数民族预科班') else fail("预科 row accepted")
+
+special_candidate_rows = [
+    c for c in engine._gather_candidates(q_kw)
+    if not is_regular_major_score_row(c.get('local_batch', ''), c.get('zslx_name', ''), c.get('sp_name', ''))
+]
+ok("candidate pool excludes special-plan major rows") if not special_candidate_rows else fail(
+    "candidate pool leaked special-plan major rows",
+    str(special_candidate_rows[:3])
+)
+
 # Matching majors should appear before non-matching within same tag
 for tag in ['冲', '稳', '保']:
     tag_recs = [r for r in recs_kw if r.tag == tag]

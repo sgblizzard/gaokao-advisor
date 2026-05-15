@@ -37,6 +37,17 @@ XUANKE_PHYSICS = '70000'   # 物理
 XUANKE_HISTORY = '70004'   # 历史
 XUANKE_ANY     = '70008'   # 不限
 
+SPECIAL_MAJOR_ROW_KEYWORDS = (
+    '专项', '预科', '单列', '援疆', '民族', '定向', 'A1段',
+    '特殊类型', '中外合作', '合作办学', '优师', '建档立卡',
+    '革命老区', '边防', '地矿', '苏区',
+)
+
+SPECIAL_MAJOR_NAME_KEYWORDS = (
+    '专项', '预科', '单列', '定向', '中外合作', '合作办学',
+    '民族班', '少数民族',
+)
+
 
 @dataclass
 class Query:
@@ -101,6 +112,34 @@ def _xuanke_eligible(sp_xuanke: str, student_xuanke: list) -> bool:
     return False
 
 
+def is_regular_major_score_row(local_batch: str = '', zslx_name: str = '', sp_name: str = '') -> bool:
+    """True when a major-score row belongs to the ordinary admission track."""
+    row_context = f"{local_batch or ''} {zslx_name or ''}"
+    major_name = sp_name or ''
+    return (
+        not any(kw in row_context for kw in SPECIAL_MAJOR_ROW_KEYWORDS)
+        and not any(kw in major_name for kw in SPECIAL_MAJOR_NAME_KEYWORDS)
+    )
+
+
+def _regular_major_sql_filter(alias: str = 'ms') -> tuple[str, list]:
+    context_cols = [
+        f"COALESCE({alias}.local_batch, '')",
+        f"COALESCE({alias}.zslx_name, '')",
+    ]
+    major_name_col = f"COALESCE({alias}.sp_name, '')"
+    clauses = []
+    params = []
+    for kw in SPECIAL_MAJOR_ROW_KEYWORDS:
+        for col in context_cols:
+            clauses.append(f"{col} NOT LIKE ?")
+            params.append(f"%{kw}%")
+    for kw in SPECIAL_MAJOR_NAME_KEYWORDS:
+        clauses.append(f"{major_name_col} NOT LIKE ?")
+        params.append(f"%{kw}%")
+    return " AND ".join(clauses), params
+
+
 class RecommendationEngine:
     def __init__(self, data_loader: DataLoader):
         self.dl = data_loader
@@ -122,7 +161,10 @@ class RecommendationEngine:
         Returns list of Recommendation, sorted by utility (descending),
         covering up to query.max_slots slots with coverage guarantee.
         """
-        candidates = self._gather_candidates(query)
+        return self._recommend_from_candidates(query, self._gather_candidates(query))
+
+    def _recommend_from_candidates(self, query: Query, candidates: list) -> list:
+        """Build recommendations from an already loaded candidate pool."""
         candidates = self._filter_and_score(query, candidates)
 
         # Sort by utility DESC, then by P ASC within equal utility
@@ -232,18 +274,20 @@ class RecommendationEngine:
         # Batch-fetch major scores for these schools in this province
         placeholders_schools = ','.join('?' * len(school_ids))
         placeholders_codes   = ','.join('?' * len(type_codes))
+        regular_major_filter, regular_major_params = _regular_major_sql_filter('ms')
         rows = self._conn.execute(f"""
             SELECT ms.school_id, ms.sp_name, ms.level1_name, ms.sp_xuanke,
-                   ms.level3_name
+                   ms.level3_name, ms.local_batch, ms.zslx_name
             FROM major_scores ms
             WHERE ms.province_id = ?
               AND ms.type_code IN ({placeholders_codes})
               AND ms.school_id IN ({placeholders_schools})
+              AND {regular_major_filter}
               AND ms.level1_name LIKE '本科%'
               AND (CAST(ms.min_rank AS INTEGER) > 0
                    OR CAST(ms.min_score AS INTEGER) > 0)
             GROUP BY ms.school_id, ms.sp_name
-        """, [query.province_id] + type_codes + school_ids).fetchall()
+        """, [query.province_id] + type_codes + school_ids + regular_major_params).fetchall()
 
         # Filter out majors with zero 2025 enrollment quota in this province
         zero_quota = self._get_zero_quota_keys(query.province_id)
@@ -257,6 +301,8 @@ class RecommendationEngine:
                 'sp_name': r['sp_name'] or '',
                 'sp_xuanke': r['sp_xuanke'] or '',
                 'level3_name': r['level3_name'] or '',
+                'local_batch': r['local_batch'] or '',
+                'zslx_name': r['zslx_name'] or '',
                 'stats': stats_keys.get((r['school_id'], query.province_id)),
             })
         return [c for c in candidates if c['stats'] is not None]

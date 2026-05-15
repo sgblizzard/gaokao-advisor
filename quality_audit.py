@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 from engine.data_loader import DataLoader  # noqa: E402
 from engine.probability import p_admit  # noqa: E402
 from engine.profile import PROVINCES  # noqa: E402
-from engine.recommend import Query, RecommendationEngine  # noqa: E402
+from engine.recommend import Query, RecommendationEngine, is_regular_major_score_row  # noqa: E402
 from engine.utility import Preferences  # noqa: E402
 
 
@@ -41,8 +41,7 @@ SEVERITY_ORDER = {"low": 1, "medium": 2, "high": 3}
 
 SPECIAL_BATCH_KEYWORDS = (
     "专项", "预科", "单列", "援疆", "民族", "定向", "A1段",
-    "特殊类型", "中外合作", "优师", "建档立卡", "革命老区", "边防",
-    "地矿", "苏区",
+    "特殊类型", "优师", "建档立卡", "革命老区", "边防", "地矿", "苏区",
 )
 
 
@@ -203,20 +202,17 @@ def audit_batch_filters(conn: sqlite3.Connection, dl: DataLoader, audit: Quality
         ORDER BY rows DESC
         """
     ).fetchall()
-    special_major_rows = [rowdict(r) for r in major_rows if has_special_keyword(r["local_batch"], r["zslx_name"])]
-    if special_major_rows:
-        audit.add(
-            "medium",
-            "SPECIAL_MAJOR_ROWS_PRESENT",
-            "Major-score table contains special-plan rows; candidate filtering should be reviewed if these majors appear in recommendations.",
-            examples=special_major_rows[:20],
-            count=sum(int(r["rows"]) for r in special_major_rows),
-        )
+    special_major_rows = [
+        rowdict(r)
+        for r in major_rows
+        if not is_regular_major_score_row(r["local_batch"], r["zslx_name"], "")
+    ]
 
     return {
         "special_admission_batch_names": len(special_names),
         "leaked_admission_batch_names": len(leaked),
         "special_major_row_groups": len(special_major_rows),
+        "special_major_rows_present": sum(int(r["rows"]) for r in special_major_rows),
     }
 
 
@@ -387,6 +383,7 @@ def scenario_iter(dl: DataLoader, max_scenarios: int):
 
 
 def audit_one_scenario(dl: DataLoader, engine: RecommendationEngine, audit: QualityAudit, sc: dict[str, Any]) -> dict[str, Any]:
+    label = sc["id"]
     spec = sc["profile"]
     q = Query(
         province_id=sc["province_id"],
@@ -398,13 +395,33 @@ def audit_one_scenario(dl: DataLoader, engine: RecommendationEngine, audit: Qual
         chong_target=spec["chong_target"],
         bao_target=spec["bao_target"],
     )
-    recs = engine.recommend(q)
+    candidates = engine._gather_candidates(q)
+    special_candidate_rows = [
+        c for c in candidates
+        if not is_regular_major_score_row(c.get("local_batch", ""), c.get("zslx_name", ""), c.get("sp_name", ""))
+    ]
+    if special_candidate_rows:
+        audit.add(
+            "high",
+            "SIM_SPECIAL_MAJOR_CANDIDATE",
+            f"{label} has special-plan major rows in the recommendation candidate pool.",
+            examples=[
+                {
+                    "school_id": c["school_id"],
+                    "sp_name": c.get("sp_name", ""),
+                    "local_batch": c.get("local_batch", ""),
+                    "zslx_name": c.get("zslx_name", ""),
+                }
+                for c in special_candidate_rows[:10]
+            ],
+        )
+
+    recs = engine._recommend_from_candidates(q, candidates)
     meta = engine.recommend_summary(recs, q)
     stat_count = sum(1 for key in dl.school_stats if key[1] == sc["province_id"] and key[2] == sc["category"])
     pool = dl.get_pool_total(sc["province_id"], YEAR, sc["category"]) or 0
     rank_percentile = sc["rank"] / pool if pool else 1.0
 
-    label = sc["id"]
     if stat_count >= 50 and not recs:
         severity = "high" if rank_percentile <= 0.35 else "low"
         audit.add(
