@@ -1,0 +1,46 @@
+{
+  "version": "0.1",
+  "thresholds": {
+    "max_top1_share": 0.5,
+    "max_top3_share": 0.85,
+    "history_top3_stem_heavy_max": 1
+  },
+  "major_groups": {
+    "stem_heavy": [
+      "电子/通信/集成电路",
+      "机械/自动化/机器人"
+    ],
+    "public_service": [
+      "法学",
+      "工商/管理/市场",
+      "师范/教育"
+    ]
+  },
+  "background_expectations": {
+    "medical": {
+      "top3_any": ["医学/护理/药学"]
+    },
+    "legal": {
+      "top3_any": ["法学"]
+    },
+    "finance": {
+      "top3_any": ["经济/金融/会计"]
+    },
+    "education": {
+      "top3_any": ["师范/教育"]
+    },
+    "government": {
+      "top3_any": ["法学", "工商/管理/市场", "师范/教育"]
+    },
+    "military": {
+      "top3_any": ["师范/教育", "工商/管理/市场", "法学"]
+    },
+    "technical": {
+      "top3_any": ["计算机/AI/数据", "电子/通信/集成电路"]
+    },
+    "business": {
+      "top3_any": ["经济/金融/会计", "工商/管理/市场"]
+    }
+  }
+}
+

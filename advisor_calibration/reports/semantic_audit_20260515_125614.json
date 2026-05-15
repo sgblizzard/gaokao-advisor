@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-05-15T12:56:14",
+  "source_report": "",
+  "summary": {
+    "family_cases": 12,
+    "failures": 9,
+    "warnings": 0,
+    "status": "FAIL"
+  },
+  "top1_counts": {
+    "计算机/AI/数据": 10,
+    "经济/金融/会计": 2
+  },
+  "top3_counts": {
+    "计算机/AI/数据": 12,
+    "电子/通信/集成电路": 10,
+    "机械/自动化/机器人": 7,
+    "经济/金融/会计": 5,
+    "医学/护理/药学": 1,
+    "法学": 1
+  },
+  "issues": [
+    {
+      "severity": "failure",
+      "rule": "background::government",
+      "case": "family::辽宁::历史类::工薪::就业稳定",
+      "message": "expected one of ['法学', '工商/管理/市场', '师范/教育'] in top 3, got ['计算机/AI/数据', '电子/通信/集成电路', '机械/自动化/机器人']"
+    },
+    {
+      "severity": "failure",
+      "rule": "category::history_stem_dominance",
+      "case": "family::辽宁::历史类::工薪::就业稳定",
+      "message": "history category top 3 is STEM-heavy: ['计算机/AI/数据', '电子/通信/集成电路', '机械/自动化/机器人']"
+    },
+    {
+      "severity": "failure",
+      "rule": "background::education",
+      "case": "family::湖北::历史类::工薪::就业稳定",
+      "message": "expected one of ['师范/教育'] in top 3, got ['计算机/AI/数据', '电子/通信/集成电路', '机械/自动化/机器人']"
+    },
+    {
+      "severity": "failure",
+      "rule": "category::history_stem_dominance",
+      "case": "family::湖北::历史类::工薪::就业稳定",
+      "message": "history category top 3 is STEM-heavy: ['计算机/AI/数据', '电子/通信/集成电路', '机械/自动化/机器人']"
+    },
+    {
+      "severity": "failure",
+      "rule": "background::business",
+      "case": "family::江苏::物理类::工薪::个人兴趣",
+      "message": "expected one of ['经济/金融/会计', '工商/管理/市场'] in top 3, got ['计算机/AI/数据', '电子/通信/集成电路', '机械/自动化/机器人']"
+    },
+    {
+      "severity": "failure",
+      "rule": "background::military",
+      "case": "family::陕西::历史类::工薪::就业稳定",
+      "message": "expected one of ['师范/教育', '工商/管理/市场', '法学'] in top 3, got ['计算机/AI/数据', '电子/通信/集成电路', '机械/自动化/机器人']"
+    },
+    {
+      "severity": "failure",
+      "rule": "category::history_stem_dominance",
+      "case": "family::陕西::历史类::工薪::就业稳定",
+      "message": "history category top 3 is STEM-heavy: ['计算机/AI/数据', '电子/通信/集成电路', '机械/自动化/机器人']"
+    },
+    {
+      "severity": "failure",
+      "rule": "concentration::top1",
+      "case": "*",
+      "message": "计算机/AI/数据 appears as top 1 in 10/12 family cases (83.3%)"
+    },
+    {
+      "severity": "failure",
+      "rule": "concentration::top3",
+      "case": "*",
+      "message": "计算机/AI/数据 appears in top 3 in 12/12 family cases (100.0%)"
+    }
+  ]
+}
