@@ -426,7 +426,8 @@ class DataLoader:
         For each (school, province, category), compute μ and σ from historical
         admission ranks, normalised by pool totals.
 
-        For 2025-switching provinces: use 理科2024 + drift correction.
+        For 2025-switching provinces: use actual 2025 物理/历史 stats when
+        available; otherwise use 理科/文科 2024 + drift correction.
         For stable provinces: use available years with year weights.
         """
         # --- Step 1: Load all undergrad admission scores ---
@@ -480,6 +481,10 @@ class DataLoader:
                 continue
 
             self._build_stats_from_entries(school_id, province_id, category, entries)
+            if (province_id in SWITCHING_2025
+                    and category in ('物理类', '历史类')
+                    and any(y == 2025 for y, _, _ in entries)):
+                self.school_stats[(school_id, province_id, category)].is_year1_switch = True
 
         # --- Step 3: 2025-switching provinces → drift-corrected prediction ---
         # Use 理科2024 data + apply_drift for μ.
@@ -518,6 +523,8 @@ class DataLoader:
 
             li_years = len(entries)
             key = (school_id, province_id, '物理类')
+            if key in self.school_stats:
+                continue
             self.school_stats[key] = SchoolStats(
                 school_id=school_id,
                 province_id=province_id,
@@ -563,6 +570,8 @@ class DataLoader:
 
             wen_years = len(entries)
             key = (school_id, province_id, '历史类')
+            if key in self.school_stats:
+                continue
             self.school_stats[key] = SchoolStats(
                 school_id=school_id,
                 province_id=province_id,

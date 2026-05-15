@@ -246,6 +246,16 @@ check('理科→物理类' in meta4.get('switch_note', ''),
 print()
 
 
+# Actual 2025 物理/历史 admission rows must override old 文/理 drift projections.
+print("=== S4b: 四川 历史类 2025真实线优先 ===")
+scu_hist = dl.get_stats(99, 51, '历史类')  # 四川大学
+check(scu_hist is not None, "四川大学 历史类 stats exists")
+check(round(scu_hist.mu_rank) == 4765,
+      f"四川大学 uses actual 2025 历史类 rank: {scu_hist.mu_rank:.0f}",
+      "drift projection overwrote actual 2025 admission rank")
+print()
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # Scenario 5: 江苏 历史类 550分 — 标定校准省份 (mu_shift=+1.45σ)
 # ══════════════════════════════════════════════════════════════════════════════
