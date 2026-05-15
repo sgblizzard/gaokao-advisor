@@ -178,6 +178,7 @@
     .td-school { font-weight: 500; color: #111827; }
     .td-city   { color: #6b7280; font-size: 12px; }
     .td-sp     { color: #4b5563; font-size: 12px; }
+    .risk-note { margin-top: 2px; color: #b45309; font-size: 11px; line-height: 1.35; }
     .td-tier   { color: #9ca3af; font-size: 11px; }
     .td-p      { font-family: 'SF Mono', Consolas, monospace; color: #374151; }
     .td-util   { font-family: 'SF Mono', Consolas, monospace; color: #9ca3af; font-size: 12px; }
@@ -213,6 +214,7 @@
     .mob-card-school { font-weight: 600; color: #111827; flex: 1; font-size: 14px; }
     .mob-card-city   { color: #9ca3af; font-size: 12px; }
     .mob-card-major  { color: #4b5563; font-size: 13px; padding: 3px 0 5px 30px; }
+    .mob-card-note   { color: #b45309; font-size: 11px; padding: 0 0 5px 30px; line-height: 1.35; }
     .mob-card-footer {
       display: flex; align-items: center; gap: 10px; padding-left: 30px;
     }
@@ -946,13 +948,15 @@ function renderResults(d) {
     const mmCl = !r.major_match ? ' r-mm' : '';
     const rc   = rowCls[r.tag] || '';
     const tc   = tagCls[r.tag] || '';
+    const note = r.note ? `<div class="risk-note">${r.note}</div>` : '';
+    const mobNote = r.note ? `<div class="mob-card-note">${r.note}</div>` : '';
     // Desktop table row
     tbody.innerHTML += `
       <tr class="${rc}${mmCl}">
         <td class="r td-seq">${r.rank}</td>
         <td class="td-school">${r.school_name}</td>
         <td class="td-city">${r.city}</td>
-        <td class="td-sp">${r.sp_name}${mm}</td>
+        <td class="td-sp"><div>${r.sp_name}${mm}</div>${note}</td>
         <td class="td-tier hide-mob">${r.tier}</td>
         <td class="r td-p">${(r.p*100).toFixed(1)}%</td>
         <td class="c"><span class="tag ${tc}">${r.tag}</span></td>
@@ -968,6 +972,7 @@ function renderResults(d) {
           <span class="tag ${tc}">${r.tag}</span>
         </div>
         <div class="mob-card-major">${r.sp_name}${mm}</div>
+        ${mobNote}
         <div class="mob-card-footer">
           <span class="mob-card-tier">${r.tier}</span>
           <span class="mob-card-p">录取概率 ${(r.p*100).toFixed(1)}%</span>

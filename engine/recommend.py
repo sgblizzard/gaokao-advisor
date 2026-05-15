@@ -24,7 +24,13 @@ from typing import Optional
 
 from engine.data_loader import DataLoader, UniMeta, SchoolStats
 from engine.probability import p_admit, admission_tag, REACH_MIN, describe_probability
-from engine.utility import Preferences, utility_score, tier_at_least, classify_major
+from engine.utility import (
+    Preferences,
+    utility_score,
+    tier_at_least,
+    classify_major,
+    major_path_note,
+)
 
 # 选科 subject code → student category
 XUANKE_PHYSICS = '70000'   # 物理
@@ -127,7 +133,7 @@ class RecommendationEngine:
         # Coverage-aware slot selection
         selected = self._select_slots(query, candidates)
 
-        return [self._make_rec(i + 1, c, query.category) for i, c in enumerate(selected)]
+        return [self._make_rec(i + 1, c, query) for i, c in enumerate(selected)]
 
     def _get_type_codes(self, province_id: int, category: str) -> list:
         """
@@ -423,7 +429,7 @@ class RecommendationEngine:
 
         return selected
 
-    def _make_rec(self, rank: int, c: dict, query_category: str = '') -> Recommendation:
+    def _make_rec(self, rank: int, c: dict, query: Query) -> Recommendation:
         uni = c['uni']
         stats = c['stats']
         return Recommendation(
@@ -435,7 +441,7 @@ class RecommendationEngine:
             tier=uni.tier,
             tier_score=uni.tier_score,
             # Use query category (not stats.category) so 海南 物理类 shows '物理类', not '综合'
-            category=query_category or stats.category,
+            category=query.category or stats.category,
             sp_name=c['sp_name'],
             level3_name=c['level3_name'],
             major_type=c['major_type'],
@@ -444,7 +450,7 @@ class RecommendationEngine:
             utility=round(c['utility'], 3),
             is_year1_switch=stats.is_year1_switch,
             major_match=c.get('major_match', True),
-            note='',
+            note=major_path_note(c['sp_name'], c['level3_name']),
         )
 
     def recommend_summary(self, recs: list, query: Query) -> dict:

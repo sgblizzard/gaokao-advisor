@@ -223,14 +223,31 @@ def profile_to_query(profile: StudentProfile, dl) -> tuple:
     bao_target   = 0.30
     keywords     = list(profile.major_keywords)
     strict_match = True
+    path_unclear_major_penalty = 0.0
 
     advisor_output = None
     if profile.family is not None:
+        family = profile.family
         advisor_output = MajorAdvisor().advise(
-            profile.family,
+            family,
             has_major_keywords=bool(profile.major_keywords),
             category=profile.category,
         )
+        # Broad/path-dependent majors are still allowed, but ordinary families,
+        # first-gen students, and direct-employment plans should not see them
+        # silently promoted above clearer-path alternatives.
+        if family.economic_tier in ('贫困', '工薪'):
+            path_unclear_major_penalty += 0.04
+        if family.first_gen_college:
+            path_unclear_major_penalty += 0.04
+        if family.postgrad_willing == '否':
+            path_unclear_major_penalty += 0.04
+        if family.career_priority in ('就业稳定', '未确定'):
+            path_unclear_major_penalty += 0.03
+        if any(bg in family.parental_background for bg in ('business', 'government')):
+            path_unclear_major_penalty = max(0.0, path_unclear_major_penalty - 0.04)
+        path_unclear_major_penalty = min(0.12, path_unclear_major_penalty)
+
         # Apply weight adjustments
         w_tier  = advisor_output.w_tier
         w_city  = advisor_output.w_city
@@ -263,6 +280,7 @@ def profile_to_query(profile: StudentProfile, dl) -> tuple:
         w_tier=w_tier,
         w_city=w_city,
         w_major=w_major,
+        path_unclear_major_penalty=path_unclear_major_penalty,
     )
     query = Query(
         province_id=profile.province_id,

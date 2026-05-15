@@ -211,6 +211,7 @@ class Handler(SimpleHTTPRequestHandler):
                     'tag':         r.tag,
                     'utility':     r.utility,
                     'major_match': r.major_match,
+                    'note':        r.note,
                 }
                 for r in recs
             ],

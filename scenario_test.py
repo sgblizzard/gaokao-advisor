@@ -20,7 +20,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from engine.data_loader import DataLoader
 from engine.recommend import RecommendationEngine, Query
-from engine.utility import Preferences, classify_major
+from engine.utility import (
+    Preferences,
+    classify_major,
+    is_low_path_clarity_major,
+    major_path_note,
+)
 from engine.drift import SWITCHING_2025
 
 PASS_N = 0; FAIL_N = 0
@@ -253,6 +258,22 @@ check(scu_hist is not None, "四川大学 历史类 stats exists")
 check(round(scu_hist.mu_rank) == 4765,
       f"四川大学 uses actual 2025 历史类 rank: {scu_hist.mu_rank:.0f}",
       "drift projection overwrote actual 2025 admission rank")
+print()
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Scenario 4c: 四川 历史类 580分 — 路径依赖专业不能静默排第一
+# ══════════════════════════════════════════════════════════════════════════════
+print("=== S4c: 四川 历史类 580分 路径依赖专业降权 ===")
+recs4c, meta4c, cov4c, rank4c = run(51, '历史类', 580,
+    min_tier='本科', w_tier=0.70, w_city=0.20, w_major=0.10)
+
+check(recs4c,           f"has results ({len(recs4c)})")
+check(not is_low_path_clarity_major(recs4c[0].sp_name, recs4c[0].level3_name),
+      f"top result is not path-dependent major: {recs4c[0].school_name} {recs4c[0].sp_name}",
+      "broad management/public-administration majors should not silently rank first")
+check(bool(major_path_note('公共事业管理')),
+      "path-dependent majors carry a visible note")
 print()
 
 

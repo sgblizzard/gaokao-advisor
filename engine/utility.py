@@ -262,6 +262,51 @@ def _domain_leader_match(school_id: int, target_major_keywords: list) -> bool:
     return False
 
 
+# ── Major path-risk labels ─────────────────────────────────────────────────
+#
+# These majors are not excluded.  They are flagged because undergraduate
+# outcomes depend heavily on school tier, internships, postgraduate study,
+# exams, or family resources.  The practical product invariant is:
+# "do not let a path-dependent major silently rank first for a neutral user."
+
+LOW_PATH_CLARITY_MAJOR_KEYWORDS = (
+    '工商管理',
+    '市场营销',
+    '人力资源管理',
+    '旅游管理',
+    '酒店管理',
+    '会展经济',
+    '公共管理',
+    '公共事业管理',
+    '行政管理',
+)
+
+
+def is_low_path_clarity_major(sp_name: str, level3_name: str = '') -> bool:
+    """True for broad/path-dependent majors that need an explicit plan."""
+    text = f'{sp_name or ""} {level3_name or ""}'
+    return any(kw in text for kw in LOW_PATH_CLARITY_MAJOR_KEYWORDS)
+
+
+def major_path_note(sp_name: str, level3_name: str = '') -> str:
+    """Short user-facing note for path-dependent majors."""
+    if not is_low_path_clarity_major(sp_name, level3_name):
+        return ''
+    return '路径依赖强：建议提前确认读研、考公、实习或家庭资源路径'
+
+
+def _low_path_clarity_penalty(sp_name: str, level3_name: str,
+                              prefs: 'Preferences') -> float:
+    if not is_low_path_clarity_major(sp_name, level3_name):
+        return 0.0
+    explicit_match = bool(
+        prefs.target_major_keywords
+        and any(kw in sp_name for kw in prefs.target_major_keywords)
+    )
+    base = 0.04 if explicit_match else 0.10
+    return min(0.25, base + prefs.path_unclear_major_penalty)
+
+
 # ── Preferences ───────────────────────────────────────────────────────────
 
 @dataclass
@@ -282,6 +327,10 @@ class Preferences:
     w_tier: float = 0.50
     w_city: float = 0.30
     w_major: float = 0.20
+
+    # Extra soft penalty for broad/path-dependent majors under risk-sensitive
+    # family profiles.  Default 0 keeps manual mode conservative.
+    path_unclear_major_penalty: float = 0.0
 
     def __post_init__(self):
         total = self.w_tier + self.w_city + self.w_major
@@ -358,6 +407,7 @@ def utility_score(
         else:
             major_score = 0.5
 
-    return (prefs.w_tier * effective_tier
-            + prefs.w_city * city_score
-            + prefs.w_major * major_score)
+    score = (prefs.w_tier * effective_tier
+             + prefs.w_city * city_score
+             + prefs.w_major * major_score)
+    return max(0.0, score - _low_path_clarity_penalty(sp_name, level3_name, prefs))
