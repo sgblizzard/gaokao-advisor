@@ -166,17 +166,102 @@ def keyword_cases(dl: DataLoader) -> list[dict[str, Any]]:
 
 def family_cases(dl: DataLoader) -> list[dict[str, Any]]:
     specs = [
-        (44, "广东", "物理类", 0.35, "工薪", "稳健", "就业优先"),
-        (21, "辽宁", "历史类", 0.35, "工薪", "保守", "体制内稳定"),
-        (51, "四川", "物理类", 0.35, "中产", "稳健", "升学深造"),
-        (37, "山东", "综合", 0.35, "工薪", "激进", "就业优先"),
+        {
+            "province_id": 44, "province": "广东", "category": "物理类", "frac": 0.35,
+            "economic_tier": "工薪", "parental_background": [], "career_priority": "就业稳定",
+            "risk_tolerance": "稳健", "family_support_years": 6, "first_gen_college": True,
+            "postgrad_willing": "视情况", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 21, "province": "辽宁", "category": "历史类", "frac": 0.35,
+            "economic_tier": "工薪", "parental_background": ["government"], "career_priority": "就业稳定",
+            "risk_tolerance": "保守", "family_support_years": 6, "first_gen_college": True,
+            "postgrad_willing": "否", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 51, "province": "四川", "category": "物理类", "frac": 0.35,
+            "economic_tier": "中产", "parental_background": ["technical"], "career_priority": "个人发展",
+            "risk_tolerance": "稳健", "family_support_years": 8, "first_gen_college": False,
+            "postgrad_willing": "考研", "overseas_plan": "研究生出国",
+        },
+        {
+            "province_id": 37, "province": "山东", "category": "综合", "frac": 0.35,
+            "economic_tier": "工薪", "parental_background": [], "career_priority": "收入最大化",
+            "risk_tolerance": "激进", "family_support_years": 4, "first_gen_college": True,
+            "postgrad_willing": "否", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 33, "province": "浙江", "category": "综合", "frac": 0.28,
+            "economic_tier": "富裕", "parental_background": ["medical"], "career_priority": "社会地位",
+            "risk_tolerance": "稳健", "family_support_years": 10, "first_gen_college": False,
+            "postgrad_willing": "考研", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 13, "province": "河北", "category": "历史类", "frac": 0.28,
+            "economic_tier": "中产", "parental_background": ["legal"], "career_priority": "社会地位",
+            "risk_tolerance": "稳健", "family_support_years": 8, "first_gen_college": False,
+            "postgrad_willing": "考研", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 11, "province": "北京", "category": "综合", "frac": 0.28,
+            "economic_tier": "中产", "parental_background": ["finance"], "career_priority": "收入最大化",
+            "risk_tolerance": "激进", "family_support_years": 8, "first_gen_college": False,
+            "postgrad_willing": "考研", "overseas_plan": "研究生出国",
+        },
+        {
+            "province_id": 42, "province": "湖北", "category": "历史类", "frac": 0.35,
+            "economic_tier": "工薪", "parental_background": ["education"], "career_priority": "就业稳定",
+            "risk_tolerance": "保守", "family_support_years": 6, "first_gen_college": True,
+            "postgrad_willing": "视情况", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 32, "province": "江苏", "category": "物理类", "frac": 0.25,
+            "economic_tier": "工薪", "parental_background": ["business"], "career_priority": "个人兴趣",
+            "risk_tolerance": "稳健", "family_support_years": 5, "first_gen_college": True,
+            "postgrad_willing": "否", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 65, "province": "新疆", "category": "理科", "frac": 0.25,
+            "economic_tier": "贫困", "parental_background": [], "career_priority": "未确定",
+            "risk_tolerance": "保守", "family_support_years": 3, "first_gen_college": True,
+            "postgrad_willing": "否", "overseas_plan": "无计划",
+        },
+        {
+            "province_id": 50, "province": "重庆", "category": "物理类", "frac": 0.30,
+            "economic_tier": "富裕", "parental_background": ["business"], "career_priority": "个人发展",
+            "risk_tolerance": "激进", "family_support_years": 10, "first_gen_college": False,
+            "postgrad_willing": "考博", "overseas_plan": "本科出国",
+        },
+        {
+            "province_id": 61, "province": "陕西", "category": "历史类", "frac": 0.30,
+            "economic_tier": "工薪", "parental_background": ["military"], "career_priority": "就业稳定",
+            "risk_tolerance": "稳健", "family_support_years": 6, "first_gen_college": True,
+            "postgrad_willing": "考研", "overseas_plan": "无计划",
+        },
     ]
     cases: list[dict[str, Any]] = []
-    for pid, province, category, frac, economic, risk, priority in specs:
+    for spec in specs:
+        pid = spec["province_id"]
+        province = spec["province"]
+        category = spec["category"]
+        frac = spec["frac"]
         score, target_rank, _ = score_for_rank(dl, pid, category, frac)
+        family_profile = {
+            "economic_tier": spec["economic_tier"],
+            "parental_background": spec["parental_background"],
+            "career_priority": spec["career_priority"],
+            "risk_tolerance": spec["risk_tolerance"],
+            "family_support_years": spec["family_support_years"],
+            "first_gen_college": spec["first_gen_college"],
+            "postgrad_willing": spec["postgrad_willing"],
+            "overseas_plan": spec["overseas_plan"],
+        }
         cases.append(
             {
-                "name": f"family::{province}::{category}",
+                "name": (
+                    f"family::{province}::{category}::"
+                    f"{family_profile['economic_tier']}::{family_profile['career_priority']}"
+                ),
                 "province_id": pid,
                 "province": province,
                 "category": category,
@@ -187,16 +272,7 @@ def family_cases(dl: DataLoader) -> list[dict[str, Any]]:
                 "major_keywords": [],
                 "preferred_cities": [],
                 "xuanke_codes": [],
-                "family_profile": {
-                    "economic_tier": economic,
-                    "parental_background": ["普通职工"],
-                    "career_priority": priority,
-                    "risk_tolerance": risk,
-                    "family_support_years": 6,
-                    "first_gen_college": True,
-                    "postgrad_willing": "视情况",
-                    "overseas_plan": "无计划",
-                },
+                "family_profile": family_profile,
                 "expect_recs": True,
                 "expect_keyword_strict": False,
                 "expect_coverage": True,
@@ -358,8 +434,31 @@ def validate_case(case: dict[str, Any], rank_status: int, rank_data: dict[str, A
         if mismatches:
             failures.append(f"strict keyword case returned non-matching majors: {len(mismatches)}")
 
-    if case.get("expect_advisor") and not rec_data.get("advisor_note"):
-        failures.append("family profile case did not return advisor_note")
+    if case.get("expect_advisor"):
+        advisor_note = rec_data.get("advisor_note")
+        advisor_top = rec_data.get("advisor_top_majors")
+        if not advisor_note:
+            failures.append("family profile case did not return advisor_note")
+        if not isinstance(advisor_top, list) or not advisor_top:
+            failures.append("family profile case did not return advisor_top_majors")
+
+        fp = case.get("family_profile", {})
+        if fp.get("risk_tolerance") == "保守" and total >= 20 and rec_data.get("bao", 0) < rec_data.get("chong", 0):
+            failures.append("conservative family profile produced fewer 保 slots than 冲 slots")
+        if fp.get("risk_tolerance") == "激进" and total >= 20 and rec_data.get("chong", 0) == 0:
+            warnings.append("aggressive family profile produced no 冲 slots")
+
+        metrics["advisor"] = {
+            "note_len": len(advisor_note or ""),
+            "top_majors": [
+                {
+                    "major_name": item.get("major_name"),
+                    "recommendation": item.get("recommendation"),
+                    "fit_score": item.get("fit_score"),
+                }
+                for item in (advisor_top or [])[:6]
+            ],
+        }
 
     sim_recs = [SimpleNamespace(**r) for r in recs]
     sim = simulate(sim_recs, n=1_000, seed=case["case_index"] + 1000)
@@ -409,6 +508,36 @@ def write_reports(report: dict[str, Any]) -> dict[str, str]:
             lines.append(f"| `{c['name']}` | {'; '.join(c['failures'])} |")
     else:
         lines.append("No failed cases.")
+
+    warned = [c for c in report["cases"] if c["warnings"]]
+    lines.extend(["", "## Warnings", ""])
+    if warned:
+        lines.append("| Case | Warnings |")
+        lines.append("|---|---|")
+        for c in warned:
+            lines.append(f"| `{c['name']}` | {'; '.join(c['warnings'])} |")
+    else:
+        lines.append("No warnings.")
+
+    family = [c for c in report["cases"] if c["name"].startswith("family::")]
+    lines.extend(["", "## Family Profile Cases", ""])
+    if family:
+        lines.append("| Case | Score | Total | 冲 | 稳 | 保 | Coverage | Advisor Top Majors |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---|")
+        for c in family:
+            m = c["metrics"]
+            majors = "、".join(
+                item.get("major_name", "")
+                for item in c.get("advisor_top_majors", [])[:3]
+                if item.get("major_name")
+            )
+            lines.append(
+                f"| `{c['name']}` | {c['score']} | {m.get('total', '')} | "
+                f"{m.get('chong', '')} | {m.get('wen', '')} | {m.get('bao', '')} | "
+                f"{m.get('coverage', '')} | {majors} |"
+            )
+    else:
+        lines.append("No family profile cases.")
     md_path.write_text("\n".join(lines), encoding="utf-8")
     return {"json": str(json_path), "markdown": str(md_path)}
 
@@ -447,6 +576,9 @@ def main() -> int:
                 "rank_status": rank_status,
                 "recommend_status": rec_status,
                 "metrics": metrics,
+                "advisor_note": rec_data.get("advisor_note", ""),
+                "advisor_top_majors": rec_data.get("advisor_top_majors", [])[:6],
+                "recommendation_sample": rec_data.get("recommendations", [])[:5],
                 "failures": failures,
                 "warnings": warnings,
             }
