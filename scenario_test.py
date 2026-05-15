@@ -131,6 +131,55 @@ print()
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# Scenario 2b: 江苏 历史类 620分 + 法学 + 专业优先
+# ══════════════════════════════════════════════════════════════════════════════
+print("=== S2b: 江苏 历史类 620分 法学 专业优先 ===")
+recs2b, meta2b, cov2b, rank2b = run(32, '历史类', 620,
+    min_tier='本科',
+    target_major_keywords=['法学', '法律'],
+    w_tier=0.30, w_city=0.20, w_major=0.50,
+    strict_major_match=True)
+
+check(recs2b,           f"has results ({len(recs2b)})")
+found_swup = any(r.school_id == 180 for r in recs2b)
+check(found_swup,       "西南政法大学 appears for 江苏 法学 专业优先")
+print()
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Scenario 2c: Other domain-leader majors under 专业优先
+# ══════════════════════════════════════════════════════════════════════════════
+print("=== S2c: 领域强校 专业优先 ===")
+recs2c_fin, meta2c_fin, cov2c_fin, rank2c_fin = run(42, '历史类', 570,
+    min_tier='本科',
+    target_major_keywords=['金融', '经济', '会计'],
+    w_tier=0.30, w_city=0.20, w_major=0.50,
+    strict_major_match=True)
+finance_leaders = {229, 175, 164, 258, 84}
+check(any(r.school_id in finance_leaders for r in recs2c_fin),
+      "财经强校 appears for 财经类 专业优先")
+
+recs2c_lang, meta2c_lang, cov2c_lang, rank2c_lang = run(42, '历史类', 590,
+    min_tier='本科',
+    target_major_keywords=['英语', '翻译', '外语'],
+    w_tier=0.30, w_city=0.20, w_major=0.50,
+    strict_major_match=True)
+language_leaders = {290, 193, 87, 216, 373}
+check(any(r.school_id in language_leaders for r in recs2c_lang),
+      "外语强校 appears for 外语类 专业优先")
+
+recs2c_med, meta2c_med, cov2c_med, rank2c_med = run(41, '物理类', 540,
+    min_tier='本科',
+    target_major_keywords=['临床', '医学', '口腔', '护理'],
+    w_tier=0.30, w_city=0.20, w_major=0.50,
+    strict_major_match=True)
+medical_leaders = {168, 178, 295}
+check(any(r.school_id in medical_leaders for r in recs2c_med),
+      "医科强校 appears for 医学类 专业优先")
+print()
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # Scenario 3: 河南 历史类 560分 — 换制 province, 历史类
 # ══════════════════════════════════════════════════════════════════════════════
 print("=== S3: 河南 历史类 560分 换制省份 ===")

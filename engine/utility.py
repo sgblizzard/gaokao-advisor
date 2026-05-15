@@ -130,6 +130,18 @@ SPECIALTY_SCHOOLS: dict[int, dict[str, float]] = {
 }
 
 
+EXTRA_DOMAIN_LEADER_SCHOOLS: dict[int, set[str]] = {
+    # 211/双一流 already have tier prestige; this list lets major-first scoring
+    # still recognise domain strength as专业匹配质量, not just school tier.
+    569: {'法学', '法律', '知识产权', '国际法', '刑事', '民商法', '诉讼'},  # 中国政法大学
+    414: {'法学', '法律', '知识产权', '国际法', '刑事', '民商法', '诉讼'},  # 中南财经政法大学
+}
+
+
+def _keyword_overlap(student_kw: str, school_kw: str) -> bool:
+    return bool(student_kw and school_kw and (student_kw in school_kw or school_kw in student_kw))
+
+
 def _specialty_bonus(school_id: int, target_major_keywords: list) -> float:
     """
     Returns the specialty boost for this school given the student's major keywords.
@@ -143,10 +155,30 @@ def _specialty_bonus(school_id: int, target_major_keywords: list) -> float:
     school_spec = SPECIALTY_SCHOOLS[school_id]
     for student_kw in target_major_keywords:
         for school_kw, bonus in school_spec.items():
-            if student_kw in school_kw or school_kw in student_kw:
+            if _keyword_overlap(student_kw, school_kw):
                 if bonus > best:
                     best = bonus
     return best
+
+
+def _domain_leader_match(school_id: int, target_major_keywords: list) -> bool:
+    """True when the school is a recognised domain leader for the requested major."""
+    if not school_id or not target_major_keywords:
+        return False
+
+    specialty = SPECIALTY_SCHOOLS.get(school_id)
+    if specialty:
+        for student_kw in target_major_keywords:
+            if any(_keyword_overlap(student_kw, school_kw) for school_kw in specialty):
+                return True
+
+    extra = EXTRA_DOMAIN_LEADER_SCHOOLS.get(school_id)
+    if extra:
+        for student_kw in target_major_keywords:
+            if any(_keyword_overlap(student_kw, school_kw) for school_kw in extra):
+                return True
+
+    return False
 
 
 # ── Preferences ───────────────────────────────────────────────────────────
@@ -234,7 +266,10 @@ def utility_score(
     # Major score
     if prefs.target_major_keywords:
         major_match = any(kw in sp_name for kw in prefs.target_major_keywords)
-        major_score = 1.0 if major_match else 0.2
+        if major_match:
+            major_score = 1.0 if _domain_leader_match(school_id, prefs.target_major_keywords) else 0.80
+        else:
+            major_score = 0.2
     else:
         if prefs.major_type_preference:
             mtype = classify_major(level3_name, sp_name)
