@@ -22,7 +22,11 @@ DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'gaokao.db')
 # Provinces where main undergrad batch merged into single name in new system
 # Key: province_id → expected 本科 batch name patterns (inclusive)
 UNDERGRAD_BATCH_INCLUDE = '%本科%'
-UNDERGRAD_BATCH_EXCLUDE_PATTERNS = ['%专科%', '%提前%', '%艺术%', '%体育%', '%保送%']
+UNDERGRAD_BATCH_EXCLUDE_PATTERNS = [
+    '%专科%', '%提前%', '%艺术%', '%体育%', '%保送%',
+    '%专项%', '%预科%', '%单列%', '%援疆%', '%民族%', '%定向%',
+    '%A1段%',
+]
 
 # Provinces that use non-'本科' batch names for their main undergrad admission
 # (浙江: '平行录取一/二段', 山东: '普通类一/二段').
@@ -31,6 +35,11 @@ UNDERGRAD_BATCH_EXPLICIT = {
     '普通类一段', '普通类二段',       # 山东
     '平行录取一段', '平行录取二段',    # 浙江
 }
+
+# A single misclassified special line can make a top school look much easier
+# than its peer schools.  Use robust filtering for obvious year-level outliers.
+RANK_OUTLIER_RATIO = 2.5
+RANK_OUTLIER_ABS_FLOOR = 0.01
 
 # Minimum years of data to use own σ; below this → peer shrinkage
 MIN_YEARS_OWN_SIGMA = 3
@@ -93,6 +102,15 @@ PROVINCE_CALIBRATION: dict = {
 # score_segments stores 3+3 provinces as '3+3综合', but admission_scores and
 # the UI use '综合'.  Map the user-facing name → DB name for segment lookups.
 _SEGMENT_CAT: dict = {'综合': '3+3综合'}
+
+
+def _median(vals: list[float]) -> float:
+    vals = sorted(vals)
+    n = len(vals)
+    mid = n // 2
+    if n % 2:
+        return vals[mid]
+    return (vals[mid - 1] + vals[mid]) / 2
 
 
 @dataclass
@@ -411,6 +429,7 @@ class DataLoader:
     # ── School stats ─────────────────────────────────────────────────────────
 
     def _is_undergrad_batch(self, batch_name: str) -> bool:
+        batch_name = batch_name or ''
         if batch_name in UNDERGRAD_BATCH_EXPLICIT:
             return True
         if '本科' not in batch_name:
@@ -420,6 +439,61 @@ class DataLoader:
             if keyword in batch_name:
                 return False
         return True
+
+    def _batch_priority(self, batch_name: str) -> int:
+        """
+        Prefer the main ordinary batch when multiple school lines exist in the
+        same year. B/other段 is kept only if no cleaner main-batch row exists.
+        """
+        name = batch_name or ''
+        if any(flag in name for flag in ('B段', 'C段', 'I段')):
+            return 1
+        return 0
+
+    def _normalise_school_entries(self, entries: list[tuple]) -> list[tuple]:
+        """
+        Collapse duplicate year rows and remove obvious historical outliers.
+
+        Input entries:  (year, rank, pool, batch_name)
+        Output entries: (year, rank, pool)
+        """
+        from collections import defaultdict
+
+        by_year = defaultdict(list)
+        for year, rank, pool, batch_name in entries:
+            by_year[year].append((year, rank, pool, batch_name))
+
+        yearly = []
+        for year in sorted(by_year):
+            candidates = by_year[year]
+            candidates.sort(key=lambda e: (self._batch_priority(e[3]), -e[1]))
+            y, rank, pool, _batch = candidates[0]
+            yearly.append((y, rank, pool))
+
+        if len(yearly) < 3:
+            return yearly
+
+        percentiles = [(year, rank, pool, rank / pool) for year, rank, pool in yearly]
+        med = _median([p for *_rest, p in percentiles])
+        if med <= 0:
+            return yearly
+
+        deviations = [abs(p - med) for *_rest, p in percentiles]
+        mad = _median(deviations)
+        abs_threshold = max(RANK_OUTLIER_ABS_FLOOR, med * 0.75, mad * 3)
+        latest_year = max(year for year, *_ in yearly)
+
+        kept = []
+        for year, rank, pool, p in percentiles:
+            if year == latest_year:
+                kept.append((year, rank, pool))
+                continue
+            high_outlier = p > med * RANK_OUTLIER_RATIO and (p - med) > abs_threshold
+            low_outlier = p * RANK_OUTLIER_RATIO < med and (med - p) > abs_threshold
+            if not (high_outlier or low_outlier):
+                kept.append((year, rank, pool))
+
+        return kept if len(kept) >= 2 else yearly
 
     def _load_school_stats(self):
         """
@@ -440,7 +514,7 @@ class DataLoader:
 
         # Group by (school, province, effective_category)
         from collections import defaultdict
-        grouped = defaultdict(list)  # (school_id, province_id, category) → [(year, rank)]
+        grouped_raw = defaultdict(list)  # (school_id, province_id, category) → raw rows
 
         for r in rows:
             if not self._is_undergrad_batch(r['batch_name']):
@@ -457,7 +531,12 @@ class DataLoader:
                 continue
 
             key = (school_id, province_id, category)
-            grouped[key].append((year, rank, pool))
+            grouped_raw[key].append((year, rank, pool, r['batch_name'] or ''))
+
+        grouped = {
+            key: self._normalise_school_entries(entries)
+            for key, entries in grouped_raw.items()
+        }
 
         # --- Step 2: Compute stats for ALL categories including 理科 for switching ---
         # We build 理科 stats for switching provinces too (stored in _li_stats_cache)

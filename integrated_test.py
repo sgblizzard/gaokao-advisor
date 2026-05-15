@@ -21,6 +21,7 @@ integrated_test.py — 家庭背景 × 高考基础信息 联合测试
 import sys
 sys.path.insert(0, '.')
 
+import math
 import time
 from engine.data_loader import DataLoader
 from engine.recommend import RecommendationEngine
@@ -352,7 +353,19 @@ for sc in SCENARIOS:
             check(b_frac >= 0.35, f'保守风险但bao偏少 {b_frac:.0%}', sid)
 
         elif chk == 'aggressive_chong':
-            check(c_frac >= 0.25, f'激进风险但chong偏少 {c_frac:.0%}', sid)
+            if c_frac >= 0.25:
+                check(True, f'激进风险chong占比 {c_frac:.0%}', sid)
+            else:
+                candidates = _eng._filter_and_score(q, _eng._gather_candidates(q))
+                chong_school_count = len({c['school_id'] for c in candidates if c['tag'] == '冲'})
+                # Recommendation selection caps one school at two majors; when the
+                # reach bucket has only one school, a higher ratio would be fake diversity.
+                chong_capacity = min(n, chong_school_count * 2)
+                target_slots = math.ceil(n * 0.25)
+                check(chong_capacity < target_slots and n_c >= chong_capacity,
+                      f'激进风险但chong偏少 {c_frac:.0%}',
+                      sid,
+                      f'available_chong_capacity={chong_capacity}, target_slots={target_slots}')
 
         elif chk == 'medical_kw':
             injected = set(kws) & _MED_KW

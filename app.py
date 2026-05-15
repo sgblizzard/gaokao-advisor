@@ -66,7 +66,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def log_message(self, fmt, *args):
         # Quiet static file logs; keep API logs
-        if '/api/' in (args[0] if args else ''):
+        if self.path.startswith('/api/'):
             print(f"  {self.address_string()} {fmt % args}", flush=True)
 
     def do_OPTIONS(self):
@@ -78,7 +78,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path == '/api/rank':
+        if parsed.path == '/api/health':
+            json_response(self, {'ok': True})
+        elif parsed.path == '/api/rank':
             self._handle_rank(parsed.query)
         else:
             # Fall through to serve static files

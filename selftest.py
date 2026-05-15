@@ -113,6 +113,35 @@ for pid, cat, min_count in STAT_EXPECT:
     pname = next((p['name'] for p in PROVINCES if p['id'] == pid), str(pid))
     ok(f"{pname} {cat}: {count} school_stats entries") if count >= min_count else fail(f"{pname} {cat}: only {count} entries (min {min_count})")
 
+# ── 3b. School stats regular-batch filtering ────────────────────────────────
+print("\n=== 3b. school_stats regular-batch filtering ===")
+
+for batch_name, expected in [
+    ('本科批', True),
+    ('本科一批', True),
+    ('本科批C段', True),
+    ('国家专项计划本科批', False),
+    ('地方专项计划本科批', False),
+    ('本科二批及预科', False),
+    ('本科一批A1段', False),
+]:
+    got = dl._is_undergrad_batch(batch_name)
+    ok(f"batch '{batch_name}' regular={got}") if got == expected else fail(
+        f"batch '{batch_name}' regular expected {expected}, got {got}"
+    )
+
+for pid, cat, label in [(52, '理科', '贵州 理科'), (62, '理科', '甘肃 理科')]:
+    sysu = dl.get_stats(104, pid, cat)   # 中山大学
+    scut = dl.get_stats(105, pid, cat)   # 华南理工大学
+    if not sysu or not scut:
+        fail(f"{label}: 中山/华工 stats missing")
+    else:
+        ok(f"{label}: 中山 mu={sysu.mu_rank:.0f} < 华工 mu={scut.mu_rank:.0f}") \
+            if sysu.mu_rank < scut.mu_rank else fail(
+                f"{label}: 中山 should not look easier than 华工",
+                f"中山={sysu.mu_rank:.0f}, 华工={scut.mu_rank:.0f}"
+            )
+
 # ── 4. Recommendation engine ──────────────────────────────────────────────────
 print("\n=== 4. Engine: tag ordering & structure ===")
 
@@ -240,6 +269,9 @@ def api_post(path, data):
         return None
 
 # GET /api/rank
+health = api_get('/api/health')
+ok("GET /api/health → ok") if health and health.get('ok') is True else fail("GET /api/health", str(health))
+
 r = api_get('/api/rank?province_id=44&category=%E7%89%A9%E7%90%86%E7%B1%BB&score=580')
 ok(f"GET /api/rank → rank={r['rank']:,}") if r and 30000 < r['rank'] < 60000 else fail(f"GET /api/rank", str(r))
 
